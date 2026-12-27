@@ -8,7 +8,7 @@ public class TestSpawner : MonoBehaviour
     public GameObject tankPrefab;
     void Update()
     {
-        if (Input.GetKeyUp(KeyCode.R))
+        if (UnityEngine.InputSystem.Keyboard.current?.rKey.wasReleasedThisFrame == true)
         {
             spawnPoint.Spawn(SpawnTank);
         }

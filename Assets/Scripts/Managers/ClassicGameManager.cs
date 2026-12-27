@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine.Assertions;
 using UnityEngine;
 using System;
@@ -192,7 +192,14 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         }
     }
 
-    protected override void OnDestroy() => StopListeningEvents();
+    // Tank destruction during shutdown must not trigger another spawn.
+    private void OnApplicationQuit() => StopListeningEvents();
+
+    protected override void OnDestroy()
+    {
+        StopListeningEvents();
+        base.OnDestroy();
+    }
 
     public event EventHandler GameStateChanged;
 

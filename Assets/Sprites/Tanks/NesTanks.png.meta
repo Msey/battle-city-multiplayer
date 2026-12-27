@@ -771,7 +771,7 @@ TextureImporter:
       213: -2605926107614433534
     second: NesTanks_255
   externalObjects: {}
-  serializedVersion: 10
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -788,9 +788,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -800,8 +803,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -822,9 +825,15 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -836,6 +845,33 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -6227,9 +6263,265 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-  spritePackingTag: 
+    nameFileIdTable:
+      NesTanks_0: -9014633916290698030
+      NesTanks_1: -8714458277093122248
+      NesTanks_10: 1878314729418239903
+      NesTanks_100: 157375858922266178
+      NesTanks_101: -1543060865089468826
+      NesTanks_102: 508441045213307575
+      NesTanks_103: -9000009146552925606
+      NesTanks_104: 3896138048248798770
+      NesTanks_105: -4065668438143524363
+      NesTanks_106: 3880345191889240027
+      NesTanks_107: -5541532107493897393
+      NesTanks_108: 422055099123104268
+      NesTanks_109: -4008820218720344319
+      NesTanks_11: 5364639324120646613
+      NesTanks_110: 4539691799663173288
+      NesTanks_111: -430296313266270086
+      NesTanks_112: 85513703337070280
+      NesTanks_113: -8359789897621327343
+      NesTanks_114: -3346811189189151672
+      NesTanks_115: -5286498116852563892
+      NesTanks_116: 7924265379248246056
+      NesTanks_117: 8322064783010450602
+      NesTanks_118: 7943525485151667091
+      NesTanks_119: -4479649791427103186
+      NesTanks_12: -4469818007203514146
+      NesTanks_120: -2362808906179424877
+      NesTanks_121: 7958565251682676732
+      NesTanks_122: -2277327831032830077
+      NesTanks_123: 1975922912897532001
+      NesTanks_124: -3063315532053682939
+      NesTanks_125: -830322126293173534
+      NesTanks_126: 2649262472171562993
+      NesTanks_127: 3263029306419586450
+      NesTanks_128: 9169045180856506018
+      NesTanks_129: -6562930358985081651
+      NesTanks_13: 1687604219014877138
+      NesTanks_130: -8606501129363172930
+      NesTanks_131: -6711069647726146594
+      NesTanks_132: -6892729267677191826
+      NesTanks_133: -2597857652069951678
+      NesTanks_134: 8998614754134788338
+      NesTanks_135: -4461721098140485590
+      NesTanks_136: 2276581307919834170
+      NesTanks_137: 2589959456871393317
+      NesTanks_138: -1354586995986322294
+      NesTanks_139: 3635016482390936472
+      NesTanks_14: -7738773326781901098
+      NesTanks_140: 3289140898168496305
+      NesTanks_141: -4470480710892346376
+      NesTanks_142: 5871915284004585397
+      NesTanks_143: 8819999502020031168
+      NesTanks_144: -6738355539794037181
+      NesTanks_145: 7209524964387717001
+      NesTanks_146: 832229380590692133
+      NesTanks_147: 5392077300243569831
+      NesTanks_148: -5639032841183620361
+      NesTanks_149: -1864946742004662020
+      NesTanks_15: -6171693201713870659
+      NesTanks_150: -5190155282028917292
+      NesTanks_151: -1009282093889946501
+      NesTanks_152: 6941893245782747991
+      NesTanks_153: 3678565006770302901
+      NesTanks_154: 2991563773370951850
+      NesTanks_155: -5823268607047099796
+      NesTanks_156: -5150574358752215171
+      NesTanks_157: -7518786953961476939
+      NesTanks_158: 378044284118835361
+      NesTanks_159: 6495564436546078963
+      NesTanks_16: 3330629018591430138
+      NesTanks_160: 5773996931811202009
+      NesTanks_161: -374765339507070052
+      NesTanks_162: 6849125448968018409
+      NesTanks_163: 7589831911688857223
+      NesTanks_164: -6982505886499814045
+      NesTanks_165: 611694978000281559
+      NesTanks_166: -1200016780859549661
+      NesTanks_167: 1473531688527095632
+      NesTanks_168: -7308431217554818095
+      NesTanks_169: -4617406194946092144
+      NesTanks_17: -8130866732510223388
+      NesTanks_170: -4231575716805422268
+      NesTanks_171: 8234410590792410101
+      NesTanks_172: 1019950086762213163
+      NesTanks_173: 93344698265681455
+      NesTanks_174: -4829510805586301239
+      NesTanks_175: -4903852774563677367
+      NesTanks_176: -6644592907242910518
+      NesTanks_177: -5966687256781969113
+      NesTanks_178: -6630845316481230161
+      NesTanks_179: -3404790152935091228
+      NesTanks_18: 1962685603194221289
+      NesTanks_180: -2510093819173690158
+      NesTanks_181: -7324296134854889573
+      NesTanks_182: 3554105285319416747
+      NesTanks_183: -4304297673778692498
+      NesTanks_184: 6773955416190829157
+      NesTanks_185: -7818862003364726095
+      NesTanks_186: -8209833210297834459
+      NesTanks_187: 690543774780999300
+      NesTanks_188: 5703839445409700986
+      NesTanks_189: 5501197711638102538
+      NesTanks_19: 5601067043552836758
+      NesTanks_190: -6566206297510117210
+      NesTanks_191: -8431091326364873687
+      NesTanks_192: -2461495295159702987
+      NesTanks_193: 7062149974595543154
+      NesTanks_194: 7877003525547792291
+      NesTanks_195: -6187645216285732358
+      NesTanks_196: -2077162606769911636
+      NesTanks_197: -1636617368559594238
+      NesTanks_198: 721492981030214338
+      NesTanks_199: -3285496665274954207
+      NesTanks_2: 1598833999390086781
+      NesTanks_20: -8706011569970769138
+      NesTanks_200: -2446018040743778236
+      NesTanks_201: 1583687766719232420
+      NesTanks_202: -3568487359428030361
+      NesTanks_203: -3371690758752668239
+      NesTanks_204: -3405264722682462783
+      NesTanks_205: -8572227229199665849
+      NesTanks_206: -6944794340627047906
+      NesTanks_207: 7134169436412951766
+      NesTanks_208: -951923186410417005
+      NesTanks_209: 9128977671909151266
+      NesTanks_21: -2570331693248066914
+      NesTanks_210: -2035472592159266143
+      NesTanks_211: -2399752028829775717
+      NesTanks_212: 6545831091069323130
+      NesTanks_213: 666647080885214293
+      NesTanks_214: -7353842015228303722
+      NesTanks_215: -7870433250577921546
+      NesTanks_216: -284929402491344352
+      NesTanks_217: -3006155980471244521
+      NesTanks_218: -5698887545430674418
+      NesTanks_219: 4318455643418575785
+      NesTanks_22: 2387596873893947050
+      NesTanks_220: -2126221052709707613
+      NesTanks_221: -7144673389556929047
+      NesTanks_222: 2018749429647027556
+      NesTanks_223: 5306528082194765245
+      NesTanks_224: 2339704989621639441
+      NesTanks_225: 1279623739475669038
+      NesTanks_226: 2617091981418371695
+      NesTanks_227: -6198245146072596368
+      NesTanks_228: -7720522745170242143
+      NesTanks_229: -7652256179825844668
+      NesTanks_23: 2608441464104302088
+      NesTanks_230: -3386982916948044661
+      NesTanks_231: -3140112893186706851
+      NesTanks_232: 2867475253887472484
+      NesTanks_233: 4894573931355213792
+      NesTanks_234: 7463207824057431980
+      NesTanks_235: -2259160043339721989
+      NesTanks_236: -4296216815693426705
+      NesTanks_237: 2407904527256077720
+      NesTanks_238: -655385735788705531
+      NesTanks_239: 2482485762413485144
+      NesTanks_24: -7756183109440063377
+      NesTanks_240: 8806436041614699045
+      NesTanks_241: 2762638897608360965
+      NesTanks_242: 2294343862205976345
+      NesTanks_243: 1899680671925488653
+      NesTanks_244: -7848952488617435687
+      NesTanks_245: -2563346656526013921
+      NesTanks_246: 3749542229215409453
+      NesTanks_247: -4210460780556406605
+      NesTanks_248: 6395686863110271625
+      NesTanks_249: 6103565731907351585
+      NesTanks_25: 2775073502907370906
+      NesTanks_250: 12794957619274676
+      NesTanks_251: -5239859714419257038
+      NesTanks_252: -7754207212258770076
+      NesTanks_253: -1871630687390159461
+      NesTanks_254: 724528233597856869
+      NesTanks_255: -2605926107614433534
+      NesTanks_26: -6294075294677373052
+      NesTanks_27: -8844459436346312843
+      NesTanks_28: 6795795796513004434
+      NesTanks_29: 6058121160017306091
+      NesTanks_3: 4932781430723737275
+      NesTanks_30: -3094848682101919433
+      NesTanks_31: -9124094210231907744
+      NesTanks_32: 6740050729910245207
+      NesTanks_33: -5201185180420294077
+      NesTanks_34: -1459288314288442107
+      NesTanks_35: 7766540938829321366
+      NesTanks_36: -7355893826904006053
+      NesTanks_37: -852661639974555319
+      NesTanks_38: -5810080355864972902
+      NesTanks_39: 8667268779751007778
+      NesTanks_4: 6276781328699249570
+      NesTanks_40: -5869344449021098779
+      NesTanks_41: 6857522282862601191
+      NesTanks_42: -8310794305163432462
+      NesTanks_43: -3055312794602088374
+      NesTanks_44: 717387458444558559
+      NesTanks_45: -2306290116677963043
+      NesTanks_46: -6060367708831733538
+      NesTanks_47: -1537930410438232859
+      NesTanks_48: -6227278642038027323
+      NesTanks_49: 522605179642030173
+      NesTanks_5: -2338681280472509689
+      NesTanks_50: -5160526613041072408
+      NesTanks_51: 4167953143435707883
+      NesTanks_52: 24140832785357118
+      NesTanks_53: 4405892019274998207
+      NesTanks_54: 5070869422796620849
+      NesTanks_55: 5052129389357658640
+      NesTanks_56: 1317825841400282296
+      NesTanks_57: -2692805179751014253
+      NesTanks_58: -5279632541009838643
+      NesTanks_59: -3531761809559080521
+      NesTanks_6: -7796361425198163249
+      NesTanks_60: -1742774332733590821
+      NesTanks_61: -5572050938813749838
+      NesTanks_62: -5837952343951675930
+      NesTanks_63: -8550952071255739467
+      NesTanks_64: -6539263670443189195
+      NesTanks_65: -4607213972133815389
+      NesTanks_66: -7539217151584272664
+      NesTanks_67: 7488848083963070249
+      NesTanks_68: 4615937298849498613
+      NesTanks_69: -7750318855814235617
+      NesTanks_7: 3916341296038405251
+      NesTanks_70: -1217893500521772860
+      NesTanks_71: -4260559358707759858
+      NesTanks_72: -2534140547667248635
+      NesTanks_73: 8800215112676780193
+      NesTanks_74: 115096916992091359
+      NesTanks_75: -5744522855696293001
+      NesTanks_76: -1555383806135798715
+      NesTanks_77: -231932284792405498
+      NesTanks_78: 3624622113096192281
+      NesTanks_79: 6407284479221021668
+      NesTanks_8: -6174798673086809159
+      NesTanks_80: 6198463015615775463
+      NesTanks_81: 6229737220762804307
+      NesTanks_82: -1959623909637561367
+      NesTanks_83: -9052799929969260629
+      NesTanks_84: -8418124934344495374
+      NesTanks_85: -6356767102532056031
+      NesTanks_86: 4944884090630429798
+      NesTanks_87: -5634935590031601815
+      NesTanks_88: -824939584623476113
+      NesTanks_89: -1467955748610988225
+      NesTanks_9: -9028602963704595143
+      NesTanks_90: -1036332296540542583
+      NesTanks_91: 1385397551850064419
+      NesTanks_92: -470588824427517054
+      NesTanks_93: -6270003284661252910
+      NesTanks_94: -9137915023544858906
+      NesTanks_95: -6678076897108643931
+      NesTanks_96: -2561601667529699666
+      NesTanks_97: -8997519757842454154
+      NesTanks_98: 692365255498234155
+      NesTanks_99: 6664062012243656300
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
