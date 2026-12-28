@@ -4,7 +4,7 @@ using static GameConstants;
 public class InputPlayer
 {
     public InputPlayerActions PlayerActionSet { get; set; }
-    public ITank Tank;
+    public PlayerTank Tank;
 
     private Direction lastDirection;
 
@@ -12,7 +12,7 @@ public class InputPlayer
     {
         if (!canUserControlsTanks)
         {
-            Tank.Stopped = true;
+            Tank.TankMovement.SetPlayerInput(false, false);
             return;
         }
 
@@ -25,7 +25,7 @@ public class InputPlayer
             lastDirection =
             GetStandartDirection(out stopTank);
 
-        Tank.Stopped = stopTank;
+        Tank.TankMovement.SetPlayerInput(!stopTank, Tank.CanMove);
     }
 
     public Direction GetStandartDirection(out bool stopTank)
