@@ -39,6 +39,16 @@ public static class PixelChecks
         var prev=RenderTexture.active;
         try
         {
+                    void Resize(int w,int h)
+                    {
+                        RenderTexture.active=prev;
+                        camera.targetTexture=null;
+                        Object.DestroyImmediate(target);
+                        Object.DestroyImmediate(shot);
+                        target=new RenderTexture(w,h,24);
+                        camera.targetTexture=target;
+                        shot=new Texture2D(w,h,TextureFormat.RGB24,false);
+                    }
             foreach(var lang in PixelCanvas.Languages)
             {
                 var menu=new PixelMenu(ui);
@@ -66,16 +76,6 @@ public static class PixelChecks
                 {
 
                     Begin();HUDController.DrawIntro(ui,1);Capture("intro");
-                    void Resize(int w,int h)
-                    {
-                        RenderTexture.active=prev;
-                        camera.targetTexture=null;
-                        Object.DestroyImmediate(target);
-                        Object.DestroyImmediate(shot);
-                        target=new RenderTexture(w,h,24);
-                        camera.targetTexture=target;
-                        shot=new Texture2D(w,h,TextureFormat.RGB24,false);
-                    }
                     var level=Object.Instantiate(Resources.Load<GameObject>("Levels/1"),Vector3.zero,Quaternion.identity);
                     try
                     {
@@ -132,6 +132,64 @@ public static class PixelChecks
                 Begin();score.Draw(ui);Capture("score");
                 menu.Dispose();
             }
+
+            foreach(var (w,h,cut) in new[]{(1280,720,0),(960,720,0),(1600,720,64),(720,1280,0),(640,360,0)})
+            {
+                Resize(w,h);
+                var sheet=new Texture2D(2*w,2*h,TextureFormat.RGB24,false);
+                var area=new Rect(cut,0,w-cut,h);
+                foreach(var lang in PixelCanvas.Languages)
+                {
+                    var menu=new PixelMenu(ui);
+                    int cell=0;
+                    foreach(string page in new[]{"main","settings","levels","score"})
+                    {
+                        ui.Begin(lang);
+                        ui.Fit(area);
+                        if(page=="score")
+                        {
+                            var game=new GameInfo{PlayersCount=1};
+                            game.PlayerScores[0]=20700;
+                            var kills=new PlayerKillsStatistic();
+                            kills.tanks[EnemyTankType.Power]=7;
+                            kills.tanks[EnemyTankType.Armor]=6;
+                            var tally=new ScoreTally(game,new[]{kills},28300,28300);
+                            typeof(ScoreTally).GetField("row",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(tally,4);
+                            tally.Draw(ui);
+                        }
+                        else
+                        {
+                            typeof(PixelMenu).GetField("page",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(menu,page);
+                            menu.Draw();
+                        }
+                        ui.End();
+                        Canvas.ForceUpdateCanvases();
+                        foreach(var image in ui.GetComponentsInChildren<UnityEngine.UI.RawImage>())
+                        {
+                            if(!image.enabled||!image.texture)continue;
+                            var pos=image.rectTransform.anchoredPosition;
+                            var max=pos+image.rectTransform.sizeDelta;
+                            Check(pos.x>=area.xMin&&pos.y>=area.yMin&&max.x<=area.xMax&&max.y<=area.yMax,
+                                $"{lang} {page} {w} {pos} {max}");
+                        }
+                        if(lang!="ru")continue;
+                        camera.Render();
+                        RenderTexture.active=target;
+                        var source=new Rect(0,0,w,h);
+                        sheet.ReadPixels(source,cell%2*w,(1-cell/2)*h);
+                        cell++;
+                        if(w==1280)
+                        {
+                            shot.ReadPixels(source,0,0);shot.Apply();
+                            File.WriteAllBytes("Logs/PixelCaps/ru-"+page+".png",shot.EncodeToPNG());
+                        }
+                    }
+                    menu.Dispose();
+                }
+                sheet.Apply();
+                File.WriteAllBytes($"Logs/PixelCaps/screens-{w}.png",sheet.EncodeToPNG());
+                Object.DestroyImmediate(sheet);
+            }
         }
         finally
         {
@@ -145,9 +203,3 @@ public static class PixelChecks
         Debug.Log("Pixel checks passed");
     }
 }
-
-
-
-
-
-

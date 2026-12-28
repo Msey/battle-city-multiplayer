@@ -39,12 +39,13 @@ public sealed class ScoreTally
     }
     public void Draw(PixelCanvas ui)
     {
+        ui.Fit(ui.safe,360);
         int s=ui.scale,x=ui.cx,y=ui.cy;
-        void L(string key,int dx,int dy,int width,Color color)=>ui.Label(key,x+dx*s,y+dy*s,width*s,29*s,color);
-        void N(int n,int dx,int dy,Color color)=>ui.Text(n.ToString(),x+dx*s,y+dy*s,110*s,18*s,color);
+        void L(string key,int dx,int dy,int width,Color color)=>ui.Label(key,x+dx*s,ui.RowY(dy),width*s,29*s,color);
+        void N(int n,int dx,int dy,Color color)=>ui.Text(n.ToString(),x+dx*s,ui.RowY(dy),110*s,18*s,color);
         bool Button(string key,int dx,int width)
         {
-            var r=new Rect(x+(dx-width/2)*s,y-174*s,width*s,36*s);
+            var r=new Rect(x+(dx-width/2)*s,ui.RowY(-174),width*s,36*ui.RowPitch);
 
             L(key,dx,-156,width-6,Gold);
             return Tap(r);
@@ -53,10 +54,10 @@ public sealed class ScoreTally
             Keyboard.current?.spaceKey.wasPressedThisFrame==true||Gamepad.current?.buttonSouth.wasPressedThisFrame==true||
             Gamepad.current?.startButton.wasPressedThisFrame==true;
         ui.Box(x,y,2*Mathf.Max(Screen.width,ui.safe.width),2*Mathf.Max(Screen.height,ui.safe.height),Color.black);
-        L(record?"record":"best",-75,161,228,Red);N(best,109,161,Gold);
+        L(record?"record":"best",-58,157,224,Red);N(best,110,157,Gold);
         bool final=info.CurrentStage==LEVELS_COUNT-1;
-        L(info.IsGameOver?"lost":final?"won":"stage",-46,130,248,Color.white);
-        N(info.CurrentStage+1,108,130,Color.white);
+        if(info.IsGameOver||final)L(info.IsGameOver?"lost":"won",0,126,310,Color.white);
+        else { L("stage",-36,126,110,Color.white);N(info.CurrentStage+1,52,126,Color.white); }
         int perPage=ui.safe.width/s>=680?2:1;
         int pages=(info.PlayersCount+perPage-1)/perPage;
         page=Mathf.Min(page,pages-1);
@@ -64,16 +65,16 @@ public sealed class ScoreTally
         for(int p=first;p<end;p++)
         {
             int dx=end-first==1?0:p==first?-168:168;
-            ui.Text((p+1)+"P",x+(dx-85)*s,y+96*s,56*s,26*s,Red);
+            ui.Text((p+1)+"P",x+(dx-85)*s,ui.RowY(96),56*s,26*s,Red);
             N(scores[p],dx+54,96,Gold);
             int total=0,points=0;
             for(int i=0;i<4;i++)
             {
                 int dy=61-i*36;
-                ui.Tank(x+(dx+119)*s,y+dy*s,32*s,ui.Icons.Enemy(Types[i]));
+                ui.Tank(x+(dx+119)*s,ui.RowY(dy),32*s,ui.Icons.Enemy(Types[i]));
                 for(int line=0;line<5;line++)
-                    ui.Box(x+(dx+87+line)*s,y+dy*s,s,(1+line*2)*s,i==row?Gold:Color.white);
-                ui.Box(x+(dx+95)*s,y+dy*s,7*s,3*s,i==row?Gold:Color.white);
+                    ui.Box(x+(dx+87+line)*s,ui.RowY(dy),s,(1+line*2)*s,i==row?Gold:Color.white);
+                ui.Box(x+(dx+95)*s,ui.RowY(dy),7*s,3*s,i==row?Gold:Color.white);
                 if(i>row)continue;
                 int n=i==row?Mathf.Min(counts[p,i],step):counts[p,i];
                 int value=n*GameProgress.Points(Types[i]);
@@ -84,7 +85,7 @@ public sealed class ScoreTally
             }
             if(Complete)
             {
-                ui.Box(x+dx*s,y-69*s,286*s,2*s,Color.white);
+                ui.Box(x+dx*s,ui.RowY(-69),286*s,2*s,Color.white);
                 L("total",dx-65,-89,157,Color.white);N(total,dx+65,-89,Color.white);
                 L("points",dx-65,-119,154,Gold);N(points,dx+65,-119,Gold);
             }
@@ -102,8 +103,9 @@ public sealed class ScoreTally
         }
         if(info.IsGameOver)
         {
-            if(Button("retry",-113,212)||action)PixelMenu.Restart();
-            else if(Button("menu",113,212))PixelMenu.Exit();
+            int half=Mathf.Min(116,Mathf.FloorToInt(ui.safe.width/(4*s)));
+            if(Button("retry",-half,half*2)||action)PixelMenu.Restart();
+            else if(Button("menu",half,half*2))PixelMenu.Exit();
         }
         else if(Button(final?"menu":"resume",0,250)||action)
         {
@@ -117,7 +119,3 @@ public sealed class ScoreTally
         }
     }
 }
-
-
-
-

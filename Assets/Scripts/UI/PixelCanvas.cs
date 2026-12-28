@@ -66,13 +66,22 @@ public sealed class PixelCanvas : MonoBehaviour
         if(common!=null) Release(common.texture);
         if(local!=null) Release(local.texture);
     }
+
+    // Scale artwork in whole pixels, distribute spare height between rows.
+    public void Fit(Rect area,int width=470)
+    {
+        safe=area;
+        cx=Mathf.RoundToInt(area.center.x);
+        cy=Mathf.RoundToInt(area.center.y);
+        scale=Mathf.Max(1,Mathf.FloorToInt(Mathf.Min(area.width/width,area.height/360)));
+    }
+    public float RowPitch => Mathf.Min(safe.height/360f,scale*(safe.height>safe.width?1.65f:1.18f));
+    public int RowY(float y)=>cy+Mathf.RoundToInt(y*RowPitch);
     public void Begin(string language=null)
     {
         used=0;
-        safe=Screen.safeArea;
-        cx=Mathf.RoundToInt(safe.center.x);
-        cy=Mathf.RoundToInt(safe.center.y);
-        scale=Mathf.Max(1,Mathf.FloorToInt(Mathf.Min(safe.width/470,safe.height/360)));
+        Fit(Screen.safeArea);
+
         string lang=language??Language;
         if(lang!=code)
         {
@@ -193,13 +202,3 @@ public sealed class PixelCanvas : MonoBehaviour
         return false;
     }
 }
-
-
-
-
-
-
-
-
-
-

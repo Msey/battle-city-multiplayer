@@ -51,24 +51,27 @@ public sealed class PixelMenu
         manager.StartGame();
     }
     int S=>ui.scale;
-    void Label(string k,int x,int y,int w,int h,Color c)=>ui.Label(k,ui.cx+x*S,ui.cy+y*S,w*S,h*S,c);
-    void Value(string v,int x,int y,int w,Color c)=>ui.Text(v,ui.cx+x*S,ui.cy+y*S,w*S,18*S,c);
+    void Label(string k,int x,int y,int w,int h,Color c)=>ui.Label(k,ui.cx+x*S,ui.RowY(y),w*S,h*S,c);
+    void Value(string v,int x,int y,int w,Color c)=>ui.Text(v,ui.cx+x*S,ui.RowY(y),w*S,18*S,c);
     bool Row(string key,int y,string value=null,bool enabled=true,int x=0,int width=384)
     {
         bool focus=index++==selected;
-        int px=ui.cx+x*S, py=ui.cy+y*S;
-        var rect=new Rect(px-width*S/2,py-17*S,width*S,34*S);
+        if(page=="main"||page=="settings"||page=="levels")
+            width=Mathf.Min(width,Mathf.FloorToInt(ui.safe.width/S)-8);
+        int px=ui.cx+x*S, py=ui.RowY(y);
+        float hitHeight=34*ui.RowPitch;
+        var rect=new Rect(px-width*S/2,py-hitHeight/2,width*S,hitHeight);
         bool tap=enabled&&Tap(rect);
         bool down=Mouse.current?.leftButton.isPressed==true&&rect.Contains(Mouse.current.position.ReadValue());
         if(down){py-=S;y--;}
 
 
-        if(focus)ui.Tank(px-(page=="main"?135:width/2-16)*S,py,24*S,ui.Icons.Cursor);
-        Color ink=enabled?(down?Gold:Color.white):Edge;
+        if(focus && !key.StartsWith("#"))ui.Tank(px-(page=="main"?130:width/2-16)*S,py,24*S,ui.Icons.Cursor);
+        Color ink=enabled?(down||focus&&key.StartsWith("#")?Gold:Color.white):Edge;
         int dx=0;
         if(key.StartsWith("#"))Value(key.Substring(1),x+dx,y,width-48,ink);
-        else Label(key,x+(value==null?0:-42)+dx,y,width-(value==null?50:100),29,ink);
-        if(value!=null)Value(value,x+width/2-52,y,88,enabled?Mint:Edge);
+        else Label(key,x+(value==null?0:-20)+dx,y,width-(value==null?50:82),29,ink);
+        if(value!=null)Value(value,x+width/2-(page=="settings"?20:42),y,88,enabled?Mint:Edge);
         return enabled&&(tap||focus&&accept);
     }
     public void Draw()
@@ -83,35 +86,40 @@ public sealed class PixelMenu
             kb?.upArrowKey.wasPressedThisFrame==true||pad?.dpad.up.wasPressedThisFrame==true?-1:0;
         if(!blocked&&count>0)selected=(selected+count+delta)%count;
         if(back){Return();return;}
+        if(page=="main"||page=="levels"||page=="settings")ui.Fit(ui.safe,352);
         string before=page;
         index=0;
         ui.Box(ui.cx,ui.cy,2*Mathf.Max(Screen.width,ui.safe.width),2*Mathf.Max(Screen.height,ui.safe.height),Color.black);
         if(page!="main"&&page!="levels"&&page!="drag")
-            Label(page=="lang"?"language":page,0,151,430,36,Red);
+            Label(page=="lang"?"language":page,0,151,Mathf.Min(430,Mathf.FloorToInt(ui.safe.width/S)-24),36,Red);
         switch(page)
         {
             case "main":
-                Label("best",-82,157,226,27,Red);Value(GameProgress.BestScore.ToString(),100,157,156,Gold);
-                Label("logo",0,100,380,34,Red);Label("logo",0,102,380,34,Gold);
-                int y=GameProgress.Completed>0&&GameProgress.Completed<LEVELS_COUNT?30:14;
+                Label("best",-58,144,222,27,Red);
+                Value(GameProgress.BestScore.ToString("D6"),110,144,116,Gold);
+                int logoWidth=Mathf.Min(440,Mathf.FloorToInt(ui.safe.width/S)-32);
+                Label("logo",0,81,logoWidth,34,Red);
+                Label("logo",0,83,logoWidth,34,Gold);
+                int y=GameProgress.Completed>0&&GameProgress.Completed<LEVELS_COUNT?12:-6;
                 if(GameProgress.Completed>0&&GameProgress.Completed<LEVELS_COUNT)
                 {
                     if(Row("resume",y))Start(1,GameProgress.Completed);
-                    y-=38;
+                    y-=43;
                 }
                 if(Row("new",y))Start(1,0);
-                if(Row("levels",y-38))Open("levels");
+                if(Row("levels",y-43))Open("levels");
 
-                if(Row("settings",y-76))Open("settings");
+                if(Row("settings",y-86))Open("settings");
 
                 break;
             case "levels":
                 Label("stage",-54,152,200,30,Red);
                 Value((stage+1)+"/"+LEVELS_COUNT,84,152,125,Gold);
                 Preview();
-                if(Row("#-",45,null,stage>0,-160,104))stage--;
-                if(Row("#+",45,null,stage<LEVELS_COUNT-1,160,104))stage++;
-                if(Row("new",-78,stage<GameProgress.Completed?"+":GameProgress.IsUnlocked(stage)?"":"/",GameProgress.IsUnlocked(stage)))Start(1,stage);
+                int arrow=Mathf.Min(160,Mathf.FloorToInt(ui.safe.width/(2*S))-36);
+                if(Row("#-",44,null,stage>0,-arrow,68))stage--;
+                if(Row("#+",44,null,stage<LEVELS_COUNT-1,arrow,68))stage++;
+                if(Row("new",-78,stage<GameProgress.Completed?"+":GameProgress.IsUnlocked(stage)?null:"/",GameProgress.IsUnlocked(stage)))Start(1,stage);
                 if(Row("back",-122))Return();
                 break;
             case "pause":
@@ -203,12 +211,8 @@ public sealed class PixelMenu
             }
             preview.Apply();
         }
-        ui.Box(ui.cx,ui.cy+44*S,174*S,174*S,Panel);
-        ui.Box(ui.cx,ui.cy+44*S,168*S,168*S,Color.white,preview,new Rect(0,0,1,1));
+        int size=28*Mathf.FloorToInt(Mathf.Min(178*ui.RowPitch,ui.safe.width-156*S)/28);
+        ui.Box(ui.cx,ui.RowY(44),size+6*S,size+6*S,Panel);
+        ui.Box(ui.cx,ui.RowY(44),size,size,Color.white,preview,new Rect(0,0,1,1));
     }
 }
-
-
-
-
-
