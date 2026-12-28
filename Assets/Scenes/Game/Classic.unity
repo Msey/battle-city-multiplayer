@@ -4568,6 +4568,12 @@ MonoBehaviour:
     armorTanksCount: 3
     levelPrefab: {fileID: 973252601460626924, guid: 6aad5f9707ee97448aef883405e295b9,
       type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 59456e4aa6d54c30904a35d84fcfa24e,
+      type: 3}
   gameState: 0
 --- !u!4 &1368127346
 Transform:
