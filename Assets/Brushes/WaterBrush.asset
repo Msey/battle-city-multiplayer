@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d5751a2c961df945a34295ccf5e576d, type: 3}
+  m_Script: {fileID: 11500000, guid: e9b48847e69b4c249aaef010a738a497, type: 3}
   m_Name: WaterBrush
   m_EditorClassIdentifier: 
   m_Cells:
@@ -35,7 +35,4 @@ MonoBehaviour:
   m_Size: {x: 1, y: 1, z: 1}
   m_Pivot: {x: 0, y: 0, z: 0}
   m_CanChangeZPosition: 0
-  m_Prefabs:
-  - {fileID: 8632335372518868976, guid: 7c3f65258fdb946448434aaab2683911, type: 3}
-  m_PerlinScale: 0.5
-  m_Anchor: {x: 0.5, y: 0.5, z: 0.5}
+  prefab: {fileID: 8632335372518868976, guid: 7c3f65258fdb946448434aaab2683911, type: 3}
