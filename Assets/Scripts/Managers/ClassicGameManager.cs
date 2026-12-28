@@ -223,7 +223,8 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         if (!Utils.Verify(GameState == GameState.Loading))
             return;
 
-        LoadLevel();
+        if (!TryLoadLevel())
+            return;
         GameState = GameState.Started;
         enemyTanksAISystem.Start();
 
@@ -250,15 +251,25 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         });
     }
 
-    void LoadLevel()
+    bool TryLoadLevel()
     {
+        int stage = LevelsManager.s_Instance.CurrentGameInfo.CurrentStage;
+        if (levels == null || levels.Length != LEVELS_COUNT || stage < 0 || stage >= LEVELS_COUNT
+            || levels[stage] == null || levels[stage].levelPrefab == null)
+        {
+            Debug.LogError($"Invalid campaign configuration for stage {stage + 1} of {LEVELS_COUNT}.", this);
+            return false;
+        }
+
+        ClassicGameLevelInfo levelInfo = levels[stage];
         playerLives = LevelsManager.s_Instance.CurrentGameInfo.LivesCount;
         StartListeningEvents();
-        LoadLevelObjects();
-        CreateEnemyQueue();
+        LoadLevelObjects(levelInfo);
+        CreateEnemyQueue(levelInfo);
         LoadSpawnPoints();
         StartCoroutine(GenerateEnemyTank());
         CreatePlayerTanks();
+        return true;
     }
 
     void CreatePlayerTanks()
@@ -318,18 +329,16 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         SpawnPlayerTank(playerIndex);
     }
 
-    void LoadLevelObjects()
+    void LoadLevelObjects(ClassicGameLevelInfo levelInfo)
     {
-        ClassicGameLevelInfo levelInfo = levels[LevelsManager.s_Instance.CurrentGameInfo.CurrentStage % levels.Length];
         var levelObjects = Instantiate(levelInfo.levelPrefab, Vector3.zero, Quaternion.identity);
         levelObjects.name = "Level";
         Eagles.AddRange(FindObjectsOfType<Eagle>());
     }
 
-    void CreateEnemyQueue()
+    void CreateEnemyQueue(ClassicGameLevelInfo levelInfo)
     {
         enemiesQueue.Clear();
-        ClassicGameLevelInfo levelInfo = levels[LevelsManager.s_Instance.CurrentGameInfo.CurrentStage % levels.Length];
 
         for (int basicTank = 0; basicTank < levelInfo.basicTanksCount; ++basicTank)
             enemiesQueue.Enqueue(EnemyTankType.Basic);

@@ -4552,15 +4552,15 @@ MonoBehaviour:
       type: 3}
   - basicTanksCount: 14
     fastTanksCount: 4
-    powerTanksCount: 0
-    armorTanksCount: 2
-    levelPrefab: {fileID: 973252601460626924, guid: 411b6f483430fbe4da3b8a6955f15d1c,
-      type: 3}
-  - basicTanksCount: 14
-    fastTanksCount: 4
     powerTanksCount: 2
     armorTanksCount: 0
     levelPrefab: {fileID: 973252601460626924, guid: 866a6919c3d7e3e4ea5bdc3a6cca277b,
+      type: 3}
+  - basicTanksCount: 14
+    fastTanksCount: 4
+    powerTanksCount: 0
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: 411b6f483430fbe4da3b8a6955f15d1c,
       type: 3}
   - basicTanksCount: 10
     fastTanksCount: 5
@@ -4573,6 +4573,984 @@ MonoBehaviour:
     powerTanksCount: 3
     armorTanksCount: 3
     levelPrefab: {fileID: 973252601460626924, guid: 59456e4aa6d54c30904a35d84fcfa24e,
+      type: 3}
+  - basicTanksCount: 12
+    fastTanksCount: 4
+    powerTanksCount: 2
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: ade3fe5f0a214e01862ecc2ca8e09986,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: cf0cc2337aab4d9aaf376399e13bd023,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 6
+    powerTanksCount: 2
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 71f09607906d4a08b5f5b634da3af556,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 7
+    powerTanksCount: 2
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: 248594a5350b42c19fe4ecedf8e522b6,
+      type: 3}
+  - basicTanksCount: 11
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: 3d71a31b945e44fba1f96bf194e63e44,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 5
+    powerTanksCount: 2
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: a60ac2acc5af4cce849bfce624737450,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 6
+    powerTanksCount: 2
+    armorTanksCount: 2
+    levelPrefab: {fileID: 973252601460626924, guid: 397e49e0765d49c6881e194f85b270e6,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 7
+    powerTanksCount: 3
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: a0148348993f402cb634241318d79b4f,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 4
+    powerTanksCount: 2
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 880f40bd9fe44d54ac0dcbdd54d710ef,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 5
+    powerTanksCount: 2
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 3a1f035a78684f69b94aab62c53af963,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 6a1a116e60314a179c38f94b7517ea17,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 7
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 514735e1bcd044ce8c3cf9275686955a,
+      type: 3}
+  - basicTanksCount: 10
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 43ed0553d14d4804ac7ad0cb6994d1cc,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 94e99e67814848128b631ec706d86a68,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 111d29f7d0bf43939b30d1a44731fc67,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 7
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: a80b5f61c83642489c764a61768e61a3,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: ff7258835b1a4bf4a94c99448e54981c,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 95ed12590811404ba0b0facc63c966df,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 92b93c15bcfc41fab3ec2f02b3531c20,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 7
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: b7a6bdb2033d4811b416a855a5366cfa,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 62c50b20fd8a439485c2adc6be885f4a,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: ad2e47ed404449dda46ce9424e9c0b40,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: eed80ff1ff4f4a2282528763701974a7,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 7
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 29bc1b3d0a364f6188d03ee35f878254,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 37f935b928864a9686983e4b4e822ba4,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 1fbb25c921b647c0ba9a03ed1ed5ae43,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 636e2c04f41a4ff0934b8ca88a83b16a,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 7
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 46dd3be80d054d1f8200ee27387c82fc,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: be77b36decd54ab389e044b978887fb8,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 3d348cec8690405085dd6c8af3cb8419,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: bb3c97d9a6dd47039e0f320ae6302eda,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 7b87a64328b5413dada4d5d107bec075,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: c230f987bf044316bb42be80fe98007f,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 6f76c9e6338143a890c3551bc60b3ea5,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 5008a96b75c742f8a2b501b843ae79bb,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: c3af3890e48140f287e29deadd5c8fe7,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: c15fdc5d0b444339bf1033ac3816bd32,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 7b9c6e23a69e4d15aa78ec64e4ac9d94,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: efef0b76a065416eb0bc738fbe5c7dd2,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 9e067690ce544a92826a0fc86add5ee2,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 6fbb25e819294fe1af9073efe937e55e,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: c775c9ddde584abb85e77d5105b31f7e,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: db25428795fb41ffb5dee1552108cedd,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0cebace9d0ac4c4bacd31f152b328c88,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: fc755ee882924f40be5e83f3c9859ec6,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 9e54045c29f74f04b6db9a038e67f0e8,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 84ee54ee9e904e50bfb50656b47fd157,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 73bb6a36805e4ebdbbc9ebc39a359edd,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: ae454795d04a47888612a6ab41a65ef6,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: ab0bd612806941c1862d631566778582,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 3ae1945a18e442fe8c80d93de8b29e93,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 9e9cae434b0a479db81d845598badea7,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 97e9dcc3c2094b8c91c883f1712f6bc3,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: e7712a1b0a6244d796ab1148550d3b2c,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 40c4fe1281854a97b0c21b7c68c30797,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 78d8bc0630184e31b9b3a893e0e0eb9b,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: e3d8f125faa54d2cb3935dd6fff30eae,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: fcd62640e425446f9c4adbc609077726,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 10d1e404db0046139ac7bcf5906f7fbb,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 239d55fec00f456dafbd06bded6a7012,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 7713c6a53b6e44e6b174c1b7befd1fcf,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0b844d72df8a48f4a7a4d090e6e0fa0c,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: ae495c58e89b42dbac05639b9bc1ac4e,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 8ab82f7526104ad4874f4e3f09f9b8a5,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 2b9c7b4d34e84d73b70cd1cfc2b1ad8d,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: ffa2ede424574d06a9083c7eda91b3c5,
+      type: 3}
+  - basicTanksCount: 9
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: 276c206f657d413f9bfdf3910bdd473d,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 66063fddd525463b801bdfc63716b7eb,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 41ab59d9eb584aceb332d458e6982d9b,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 4
+    levelPrefab: {fileID: 973252601460626924, guid: cf78b606ac014bc59b7a4b15348f357f,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 6e5e1298dce74fba87d0f9246ab34df0,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 4f6a7ab13ffa49f58a6ce3e561e99d0b,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 863f5c2ad79043bdaaebd101ee47d1db,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 97826e10dde74376b8572feae665c657,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: bcf76495cb52424a89b9eb93f49fa06f,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 504947935d0f40d2bb2f4f8984d2ee75,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 6c8a2d64188c4796af08dd2115f90b18,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 546d539990bb42dbac63f97ad5b57a59,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0267072c3df14d92b57de399f0e14dbe,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 99bf5339a580455b97f38c4ca9e4d859,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: c16d6592dce047088368381581d3cd51,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0f79fb18928149d8921e8f3676831512,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 6c1ee324f335486689bfc93394c9ddc0,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 8a5eb2f2dff14ad8a04e94227934402c,
+      type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 4
+    powerTanksCount: 3
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: afe8ecd3f2fd48b4abc6f4bbd25a1202,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: c6556b524c254016808e3417f45d4a10,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: b1f7c4f4eabe4cb2ba5096fd83e2cddb,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 1273624ac2fa401b9bad0439ae048e5f,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 5
+    powerTanksCount: 3
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 58e83598535b4d7c97cff9764d75b929,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: ea426cb4736c403d858da1738ba2676e,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 1180ec10fa5840fd81647ee83797a14a,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 64dca3e5e97041dea6d03f273b5ebc41,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 606c0daafc244c72a7e6263b16bced9a,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0fb8d979d9d346c09c1f372abea6b46d,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: eb33cd52b66c4fb9a5898f600af119af,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 3a0a8598260f4ae98ca9dac7ef57d23b,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 5cdb068186184c30b279186ed1c52c41,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 21dd6820f8d04ec8b0d670f9a23b0f0c,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 605efc34b5e144d88ee24e9033310820,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 0417a21cb3ee452a8e9dbeac0d5858ea,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 7abddf05ab5440139ef9e357d913074d,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 5d76a3e72eea430492a432eb1c88d4d1,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 8e30c50a82a749eda2089a1ca2ebcd36,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 2089993c360b4ffc9af916ef7ce080e5,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 8485034eeec742c7b23dcd596727b93e,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 4c02a97cd90d441b8b25cf22fbc99d41,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 87d5c9b858704d4cbc207030a55674fb,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 0030f1511f994fcf8570ae2e75b248b8,
+      type: 3}
+  - basicTanksCount: 7
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 5
+    levelPrefab: {fileID: 973252601460626924, guid: 3df1a2c4ce06438a92d3bf3c53b72e51,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 2dc9ba7dd5de41c7b2af84f9627f3718,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 2db68cff19144f9e98cde4be96bbc0cf,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: f098497ddeba4a3c9e0156fbb978edaf,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: a118ade5ecb64c2a88152597dc452b52,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: fe468d86dbf8484a9e221e3a2d48d1c4,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 9483c70678ce44ac868a4b2b62b94f08,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: f4cb0ba5c6f14ad09d257799826f1bbe,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 5cef61a80225425994115e25a392e1f0,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 4253316f16f344c5b0b5e12d52a61103,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 75b0e92c3ff74c1a81891a638a48b3f2,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 510fbb2556964f0385a1b4beb849ae4b,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: b8c8675776954df4ac18b70347137961,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: ef1930d8a8fe45c4a6188fddf3a8ed36,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: df0db0f4d2124b4b810224edb14a3b27,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 8c417c31e25141b383841d95a05ae88a,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 46a11224977c4792ba06e70d82a52e14,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 10cd0bdcce6e4cd8ba721240923eebee,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 6c950a8eeb0d4a4b882ff5d810d9e480,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 7c21292d5c3649a4a92e255620d4708e,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 297c7e01ce8843f1b45c48938478beef,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 41a5804ef6d34d8a9f1a75a73c27a47c,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: bb79f5bcda854c71ab42166b06139821,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 5564d977782f4d9db0c86181974d27b9,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 1e77bfda1eaa4f0aa31311d170c54fb3,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: f2477510925b46e1bd4ff53e945cb639,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: d7dd5e65dad548d1ab4da9ed23f5fff2,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: e0c61d3f3f864da6b3d6477731225011,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 3c28954b10f346f38f2579e4a6257ac1,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 51ff850b483f44a485cdaabd42036378,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 16dc6964be2743d79f0c9618dd20c0b7,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 1f8e31136efc45a9a2527ad6dfa35904,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 7f64855f3b5646f0a5e8e48d3e447d25,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: 20db84cd708240aeb096492946ad778b,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 72444c6d0465497cb1edea455a1e821d,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 8f0bd11f55bf41a69acd47eab6332932,
+      type: 3}
+  - basicTanksCount: 6
+    fastTanksCount: 4
+    powerTanksCount: 4
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: fa6b233e2c2b423cb509f0f1efe56401,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 844296e601cc4b97aef1dc6009b49c9f,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 6
+    powerTanksCount: 4
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 076ae5471c2e45469a279d44af0c6956,
+      type: 3}
+  - basicTanksCount: 5
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 6
+    levelPrefab: {fileID: 973252601460626924, guid: cea9300f4fed43a1b76d6a0e4103ee33,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 5
+    powerTanksCount: 4
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 9028c99080d34778ac0c68d8a81176f9,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 230f9f057a224be0afeeb22240dfbe7e,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 634071c57ac749dd9448814bd6b27016,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 5
+    powerTanksCount: 6
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: a5e796f850474a0d8481614dc07915d4,
+      type: 3}
+  - basicTanksCount: 0
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 9
+    levelPrefab: {fileID: 973252601460626924, guid: 93a8fcc1c4a04924a7c6e01fe4fd444c,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 4
+    powerTanksCount: 6
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 669dc3f6c1294e9193f9202e882044e5,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 342881b37b7d4c2b87a0570266daa661,
+      type: 3}
+  - basicTanksCount: 0
+    fastTanksCount: 5
+    powerTanksCount: 6
+    armorTanksCount: 9
+    levelPrefab: {fileID: 973252601460626924, guid: ebab177f9e384fbc8128317491619a7d,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 67d8ea20a9ce4bd392623bc52d879580,
+      type: 3}
+  - basicTanksCount: 1
+    fastTanksCount: 5
+    powerTanksCount: 6
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 6ba7991965064334a818fe2f61e85aff,
+      type: 3}
+  - basicTanksCount: 0
+    fastTanksCount: 6
+    powerTanksCount: 5
+    armorTanksCount: 9
+    levelPrefab: {fileID: 973252601460626924, guid: ea09b7fa59bf43a59c0709109e888d94,
+      type: 3}
+  - basicTanksCount: 3
+    fastTanksCount: 4
+    powerTanksCount: 6
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: bb3f48c5d71045e2b99376ff9440d571,
+      type: 3}
+  - basicTanksCount: 2
+    fastTanksCount: 5
+    powerTanksCount: 5
+    armorTanksCount: 8
+    levelPrefab: {fileID: 973252601460626924, guid: 8b479e7210fc4fd189697e00d6f02014,
+      type: 3}
+  - basicTanksCount: 0
+    fastTanksCount: 5
+    powerTanksCount: 6
+    armorTanksCount: 9
+    levelPrefab: {fileID: 973252601460626924, guid: e78aa8484e164235ba732e6406af2ec0,
+      type: 3}
+  - basicTanksCount: 4
+    fastTanksCount: 4
+    powerTanksCount: 5
+    armorTanksCount: 7
+    levelPrefab: {fileID: 973252601460626924, guid: 18f16a28d20d4c77b2c0731e3f91d524,
       type: 3}
   gameState: 0
 --- !u!4 &1368127346

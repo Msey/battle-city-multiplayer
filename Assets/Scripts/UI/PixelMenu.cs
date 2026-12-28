@@ -421,15 +421,21 @@ public sealed class PixelMenu
         {
             if (preview != null) PixelAtlas.DestroyTexture(preview);
             previewStage = stage;
-            int id = new[] { 1, 3, 2, 4, 5 }[stage % 5];
-            var map = Resources.Load<GameObject>("Levels/" + id).transform.Find("Tilemap");
+            var level = Resources.Load<GameObject>("Levels/" + (stage + 1));
+            var map = level != null ? level.transform.Find("Tilemap") : null;
             preview = new Texture2D(28, 28, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
             preview.SetPixels(new Color[784]);
-            foreach (Transform cell in map)
+            if (map != null)
             {
-                var position = cell.localPosition;
-                preview.SetPixel(Mathf.FloorToInt(position.x + 14), Mathf.FloorToInt(position.y + 14),
-                    cell.name.Contains("Brick") ? Red : cell.name.Contains("Forest") ? Mint : Edge);
+                foreach (Transform cell in map)
+                {
+                    var position = cell.localPosition;
+                    int x = Mathf.FloorToInt(position.x + 14);
+                    int y = Mathf.FloorToInt(position.y + 14);
+                    if (x < 0 || x >= 28 || y < 0 || y >= 28) continue;
+                    preview.SetPixel(x, y,
+                        cell.name.Contains("Brick") ? Red : cell.name.Contains("Forest") ? Mint : Edge);
+                }
             }
             preview.Apply();
         }
