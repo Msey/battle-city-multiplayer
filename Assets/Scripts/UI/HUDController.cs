@@ -1,287 +1,175 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Assertions;
-using System.Collections;
-using TMPro;
+using UnityEngine.InputSystem;
 using static GameConstants;
+using static PixelCanvas;
 
 public class HUDController : MonoBehaviour
 {
-    public GameObject notStartedCanvas;
-    public GameObject inGameCanvas;
-    [SerializeField] private Sprite stickRing, stickKnob, shootButton;
-    private MobileControls mobile;
+    public GameObject notStartedCanvas,inGameCanvas,finishedCanvas,pausePanel;
+    [SerializeField] Sprite stickRing,stickKnob,shootButton;
 #if UNITY_EDITOR
-    [SerializeField, Tooltip("Show touch controls in Play Mode for testing with a mouse.")]
-    private bool previewTouchControls = true;
+    [SerializeField] bool previewTouchControls=true;
 #endif
-    public GameObject finishedCanvas;
+    MobileControls mobile;
+    PixelCanvas ui;
+    PixelMenu menu;
+    Camera world;
+    Rect safe;
+    int oldBest;
+    ScoreTally tally;
+    ClassicGameManager Game=>ClassicGameManager.s_Instance;
+    GameInfo Info=>LevelsManager.s_Instance.CurrentGameInfo;
 
-    [SerializeField]
-    private TextMeshProUGUI[] currentStageHUDTexts;
-    [SerializeField]
-    private TextMeshProUGUI[] enemyTanksCountTexts;
-    public TextMeshProUGUI stageStartText;
-    public GameObject gameOverText;
-    public GameObject pausePanel;
-    public GameObject tanksPrefab;
-    public Curtain curtain;
-    private List<GameObject> tanksIcons;
-    private int enemyTanksCount = 0;
-    public GameObject livesPanelPrefab;
-    [SerializeField]
-    private GameObject[] livesPanels;
-    public FinishedCanvasController finishedCanvasController;
-
-    protected void Awake()
+    void Awake()
     {
-        Assert.IsNotNull(notStartedCanvas);
-        Assert.IsNotNull(inGameCanvas);
-        Assert.IsNotNull(finishedCanvas);
-
-        Assert.IsNotNull(currentStageHUDTexts);
-        Assert.IsNotNull(enemyTanksCountTexts);
-        Assert.IsNotNull(stageStartText);
-        Assert.IsNotNull(gameOverText);
-        Assert.IsNotNull(pausePanel);
-
-        Assert.IsNotNull(curtain);
-
-        bool showTouchControls = Application.isMobilePlatform || UnityEngine.InputSystem.Touchscreen.current != null;
+        notStartedCanvas.SetActive(false);
+        inGameCanvas.SetActive(false);
+        finishedCanvas.SetActive(false);
+        pausePanel.SetActive(false);
+        oldBest=GameProgress.BestScore;
+        ui=PixelCanvas.Create();
+        world=Camera.main;
+        bool touch=Application.isMobilePlatform||Touchscreen.current!=null;
 #if UNITY_EDITOR
-        showTouchControls = previewTouchControls;
+        touch=previewTouchControls;
 #endif
-        if (showTouchControls)
-            mobile = MobileControls.Create(stickRing, stickKnob, shootButton, stageStartText.font);
-        tanksIcons = new List<GameObject>();
-        Assert.IsNotNull(tanksPrefab);
-        Assert.IsNotNull(livesPanels);
-        Assert.IsNotNull(finishedCanvasController);
-
-        SetStage(LevelsManager.s_Instance.CurrentGameInfo.CurrentStage);
-        ClassicGameManager.s_Instance.GameStateChanged += OnGameStateChanged;
-        ClassicGameManager.s_Instance.IsPausedChanged += OnPauseChanged;
-        ClassicGameManager.s_Instance.TotalLivesChanged += OnPlayerLivesChanged;
-        EnemyTank.TankCreated += OnEnemyTankCreated;
-        UpdateUIElementsVisibility();
-    }
-
-    private void Update()
-    {
-        if (!mobile || !mobile.Editing) HandleInput();
-    }
-
-    private void OnDestroy()
-    {
-        if (mobile) Destroy(mobile.gameObject);
-        EnemyTank.TankCreated -= OnEnemyTankCreated;
-        if (!ClassicGameManager.s_InstanceExists) return;
-        ClassicGameManager.s_Instance.GameStateChanged -= OnGameStateChanged;
-        ClassicGameManager.s_Instance.IsPausedChanged -= OnPauseChanged;
-        ClassicGameManager.s_Instance.TotalLivesChanged -= OnPlayerLivesChanged;
-
-    }
-
-    public void OnBackToMenuClicked()
-    {
-        if (ClassicGameManager.s_Instance.IsPaused)
+        if(touch)
         {
-            ClassicGameManager.s_Instance.PauseGame();
+            mobile=MobileControls.Create(stickRing,stickKnob,shootButton);
+            mobile.Show(false,false);
         }
-        LevelsManager.s_Instance.OpenMainMenu();
     }
 
-    public void OnGameStateChanged(object sender, EventArgs e)
+    void OnDestroy()=>menu?.Dispose();
+    void OnApplicationFocus(bool focus){if(!focus)Pause();}
+    void OnApplicationPause(bool paused){if(paused)Pause();}
+    void Pause()
     {
-        GameState newGameState = ClassicGameManager.s_Instance.GameState;
+        if(ClassicGameManager.s_InstanceExists&&Game.GameState==GameState.Started&&!Game.IsPaused)Game.PauseGame();
+    }
 
-        switch (newGameState)
+    void LateUpdate()
+    {
+        ui.Begin();
+        Draw();
+        ui.End();
+    }
+
+    void Draw()
+    {
+        var state=Game.GameState;
+        if(Game.IsPaused)
         {
-            case GameState.Started:
+            if(menu==null)
             {
-                curtain.Open();
-                LoadGameInfo();
-                break;
+                if(mobile)mobile.Show(true,true);
+                menu=new PixelMenu(ui,true,mobile);
             }
-            case GameState.PreFinished:
-            {
-                if (ClassicGameManager.s_Instance.IsEagleDestroyed)
-                    ShowGameOverLabel();
-                break;
-            }
-            case GameState.Finished:
-            {
-                StartCoroutine(FinishGameCoroutine());
-                break;
-            }
-        }
-        UpdateUIElementsVisibility();
-    }
-
-    public void OnPauseChanged(object sender, EventArgs e)
-    {
-        UpdateUIElementsVisibility();
-    }
-
-    public void OnPlayerLivesChanged(object sender, EventArgs e)
-    {
-        SetPlayerLives(0, (ClassicGameManager.s_Instance.GetTotalLives()));
-    }
-
-    private void LoadGameInfo()
-    {
-        if (ClassicGameManager.s_Instance != null)
-            SetEnemyTanksCount(ClassicGameManager.s_Instance.LevelEnemeyTanksCount);
-        else
-            SetEnemyTanksCount(0);
-        SetPlayerLives(0, (ClassicGameManager.s_Instance.GetTotalLives()));
-    }
-
-    private void UpdateUIElementsVisibility()
-    {
-        GameState gameState = ClassicGameManager.s_Instance.GameState;
-
-        notStartedCanvas.SetActive(gameState == GameState.NotStarted || gameState == GameState.Loading);
-        inGameCanvas.SetActive(gameState == GameState.Started || gameState == GameState.PreFinished);
-        finishedCanvas.SetActive(gameState == GameState.Finished);
-        bool paused = ClassicGameManager.s_Instance.IsPaused;
-        pausePanel.SetActive(paused);
-        if (mobile) mobile.Show(gameState == GameState.Started, paused);
-    }
-    private void OnEnemyTankCreated(object sender, EventArgs e)
-    {
-        SetEnemyTanksCount(enemyTanksCount - 1);
-    }
-
-    public void SetStage(int stage)
-    {
-        foreach (var currentStageHUDText in currentStageHUDTexts)
-        {
-            currentStageHUDText.text = String.Format("STAGE {0}/{1}", stage + 1, LEVELS_COUNT);
-        }
-        stageStartText.text = String.Format("STAGE {0}", stage + 1);
-        finishedCanvasController.SetStage(stage + 1);
-    }
-
-    public void SetEnemyTanksCount(int count)
-    {
-        if (!Utils.Verify(count >= 0))
+            menu.Draw();
             return;
-
-        enemyTanksCount = count;
-
-        foreach (var enemyTanksCountText in enemyTanksCountTexts)
-        {
-            enemyTanksCountText.text = String.Format("ENEMIES {0}/{1}", count, ClassicGameManager.s_Instance.LevelEnemeyTanksCount);
         }
-    }
-
-    public void SetPlayerLives(int player, int lives)
-    {
-        if (player != 0)
+        if(menu!=null){menu.Dispose();menu=null;}
+        bool playing=state==GameState.Started;
+        if(mobile&&(mobile.gameObject.activeSelf!=playing||safe!=ui.safe))mobile.Show(playing,false);
+        safe=ui.safe;
+        int s=ui.scale;
+        if(state==GameState.Finished)
+        {
+            if(tally==null)tally=new ScoreTally(Info,Game.PlayersStatistic,oldBest,GameProgress.BestScore);
+            tally.Draw(ui);
             return;
-
-        foreach (GameObject livesPanelObject in livesPanels)
-        {
-            var livesPanel = livesPanelObject.GetComponent<LivesPanel>();
-            if (!Utils.Verify(livesPanel))
-                return;
-
-            livesPanel.SetLives(lives);
         }
-    }
-
-    void HandleInput()
-    {
-        GameInfo currentGameInfo = LevelsManager.s_Instance.CurrentGameInfo;
-
-        switch (ClassicGameManager.s_Instance.GameState)
+        if(state==GameState.Loading||state==GameState.NotStarted)
         {
-            case GameState.NotStarted:
-            {
-                if (currentGameInfo.IsFirstGame)
-                {
-                    if (InputPlayerManager.s_Instance.AnyPlayerActionWasPressed(InputPlayerManager.ActionType.Down))
-                    {
-                        currentGameInfo.CurrentStage--;
-                        SetStage(currentGameInfo.CurrentStage);
-                    }
-                    else if (InputPlayerManager.s_Instance.AnyPlayerActionWasPressed(InputPlayerManager.ActionType.Up))
-                    {
-                        currentGameInfo.CurrentStage++;
-                        SetStage(currentGameInfo.CurrentStage);
-                    }
-                    else if (InputPlayerManager.s_Instance.AnyPlayerActionWasPressed(InputPlayerManager.ActionType.Start))
-                    {
-                        ClassicGameManager.s_Instance.LoadGame();
-                    }
-                }
-                break;
-            }
-            case GameState.Started:
-            {
-                if (InputPlayerManager.s_Instance.AnyPlayerActionWasPressed(InputPlayerManager.ActionType.Start))
-                {
-                    ClassicGameManager.s_Instance.PauseGame();
-                }
-                break;
-            }
-        }
-    }
-
-    private void ShowGameOverLabel()
-    {
-        gameOverText.SetActive(true);
-        Animator gameOverAnimator = gameOverText.GetComponent<Animator>();
-        if (gameOverAnimator)
-            gameOverAnimator.SetTrigger("Show");
-    }
-
-    private IEnumerator FinishGameCoroutine()
-    {
-        GameInfo currentGameInfo = LevelsManager.s_Instance.CurrentGameInfo;
-        finishedCanvasController.SetPlayerCount(currentGameInfo.PlayersCount);
-        PlayerKillsStatistic[] playersStatistic = ClassicGameManager.s_Instance.PlayersStatistic;
-
-        foreach (EnemyTankType tankType in Enum.GetValues(typeof(EnemyTankType)))
-        {
-            int tankKilledCount = 0;
-            while (true)
-            {
-                bool anyTankUpScore = false;
-                for (int playerIndex = 0; playerIndex < MAX_PLAYERS; ++playerIndex)
-                {
-                    PlayerKillsStatistic playerKillsStatistic = playersStatistic[playerIndex];
-                    int killedCount = 0;
-                    playerKillsStatistic.tanks.TryGetValue(tankType, out killedCount);
-                    if (killedCount > tankKilledCount)
-                    {
-                        anyTankUpScore = true;
-                        finishedCanvasController.ScoreColumn(playerIndex).SetTankCount(tankType, tankKilledCount + 1);
-                    }
-                }
-                if (!anyTankUpScore)
-                    break;
-
-                tankKilledCount++;
-                AudioManager.s_Instance.PlayFxClip(AudioManager.AudioClipType.ScoreUp);
-                yield return new WaitForSeconds(0.25f);
-            }
-            yield return new WaitForSeconds(0.25f);
+            DrawIntro(ui,Info.CurrentStage+1);
+            return;
         }
 
-        yield return new WaitForSeconds(3.0f);
-        if (currentGameInfo.IsGameOver || currentGameInfo.CurrentStage == LEVELS_COUNT - 1)
+        var layout=mobile?mobile.Layout:new BattleLayout(safe,0);
+        Rect field=layout.field;
+        world.pixelRect=field;
+        world.orthographicSize=14*CELL_SIZE;
+        var pause=DrawCounters(ui,layout,Game.GetTotalLives(),Game.RemainingEnemies,Info,playing);
+        if(playing)
         {
-            LevelsManager.s_Instance.OpenMainMenu();
+            if(Tap(pause)||Keyboard.current?.escapeKey.wasPressedThisFrame==true||
+                InputPlayerManager.s_Instance.AnyPlayerActionWasPressed(InputPlayerManager.ActionType.Start))Pause();
+        }
+        else if(Game.IsEagleDestroyed||Game.ActivePlayerTanks.Count==0)
+            ui.Label("lost",ui.cx,ui.cy,field.width,54*s,Red);
+    }
+
+
+    public static void DrawIntro(PixelCanvas ui,int stage)
+    {
+        ui.Box(ui.cx,ui.cy,2*Mathf.Max(Screen.width,ui.safe.width),2*Mathf.Max(Screen.height,ui.safe.height),Ink);
+        string number=stage.ToString("00");
+        Vector2 label=ui.LabelSize("stage");
+        int s=Mathf.Max(1,Mathf.Min(ui.scale,Mathf.FloorToInt(ui.safe.width*.72f/(label.x+16*number.Length+16))));
+        float separation=(16+16*number.Length)*s;
+        ui.Label("stage",ui.cx-separation/2,ui.cy,label.x*s,label.y*s,Color.white);
+        ui.Text(number,ui.cx+(label.x+16)*s/2,ui.cy,16*s*number.Length,16*s,Gold);
+    }
+
+    public static Rect DrawCounters(PixelCanvas ui,BattleLayout layout,int lives,int enemies,GameInfo info,bool playing)
+    {
+        Rect safe=ui.safe, field=layout.field;
+        float unit=Mathf.Min(safe.width,safe.height);
+        float margin=Mathf.Round(unit*.018f);
+        float side=Mathf.Min(layout.left.width,layout.right.width);
+        float width=side-2*margin;
+        int s=Mathf.Max(1,Mathf.FloorToInt(Mathf.Min(unit/320,width/112)));
+        int icon=Mathf.Max(1,Mathf.RoundToInt(unit/280));
+        float size=Mathf.Round(unit*.12f);
+        float inset=Mathf.Round(unit*.008f);
+        Rect pause=new Rect(safe.xMax-inset-size,safe.yMax-inset-size,size,size);
+
+        // Mask every area outside the camera, including cutouts and letterboxing.
+        float screenW=Mathf.Max(Screen.width,safe.xMax),screenH=Mathf.Max(Screen.height,safe.yMax);
+        ui.Box(field.xMin/2,screenH/2,field.xMin,screenH,Ink);
+        ui.Box((field.xMax+screenW)/2,screenH/2,screenW-field.xMax,screenH,Ink);
+        ui.Box(field.center.x,field.yMin/2,field.width,field.yMin,Ink);
+        ui.Box(field.center.x,(screenH+field.yMax)/2,field.width,screenH-field.yMax,Ink);
+
+        void Counter(float center,float y,int count,bool enemy)
+        {
+            string digits="X"+count;
+            float offset=8*s*digits.Length+4*s;
+            ui.CounterIcon(center-offset,y,icon,enemy);
+            ui.Text(digits,center+6*icon+4*s,y,16*digits.Length*s,16*s,Color.white);
+        }
+        string score=info.PlayerScores[0].ToString("D6");
+        string stage=(info.CurrentStage+1).ToString("D2")+"/"+LEVELS_COUNT;
+        float top=pause.center.y;
+        if(layout.stacked)
+        {
+            float available=pause.xMin-safe.xMin;
+            float x=safe.xMin+available*.25f;
+            float y=safe.yMax-layout.left.height/2;
+            float gap=layout.left.height*.23f;
+            Counter(x,y+gap,lives,false);
+            Counter(x+available/2,y+gap,enemies,true);
+            ui.Text(score,x,y-gap,available*.48f,16*s,Gold);
+            ui.Text(stage,x+available/2,y-gap,available*.48f,16*s,Gold);
         }
         else
         {
-            currentGameInfo.IsFirstGame = false;
-            currentGameInfo.CurrentStage++;
-            LevelsManager.s_Instance.OpenClassicGame();
+            float left=layout.left.center.x,right=layout.right.center.x;
+            float gap=unit*.078f;
+            Counter(left,top,lives,false);
+            ui.Text(score,left,top-gap,width,16*s,Gold);
+            ui.Text(stage,right,top-gap,width,16*s,Gold);
+            Counter(right,top-2*gap,enemies,true);
         }
+        if(!playing)return default;
+        int pixel=Mathf.Max(1,Mathf.RoundToInt(unit/240));
+        for(int i=-1;i<=1;i+=2)
+        {
+            float x=pause.center.x+i*4*pixel;
+            ui.Box(x,pause.center.y-pixel,4*pixel,12*pixel,new Color32(165,69,18,255));
+            ui.Box(x,pause.center.y,4*pixel,12*pixel,Gold);
+            ui.Box(x,pause.center.y+5*pixel,4*pixel,2*pixel,new Color32(255,244,170,255));
+        }
+        return pause;
     }
 }

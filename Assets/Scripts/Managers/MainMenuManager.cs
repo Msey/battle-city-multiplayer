@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Assertions;
 
 public class MainMenuManager : Singleton<MainMenuManager>
@@ -27,18 +27,24 @@ public class MainMenuManager : Singleton<MainMenuManager>
         Assert.IsNotNull(_selectLevelPanel);
     }
 
+
+    private PixelCanvas pixels;
+    private PixelMenu menu;
     private void Start()
     {
-        OpenMainMenu();
+        HideAllCanvases();
+        pixels=PixelCanvas.Create();
+        menu=new PixelMenu(pixels);
     }
 
-    public void Update()
+    private void LateUpdate()
     {
-        if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasReleasedThisFrame == true)
-        {
-            OnBackButtonClicked();
-        }
+        pixels.Begin();
+        menu.Draw();
+        pixels.End();
     }
+
+    protected override void OnDestroy() { menu?.Dispose(); base.OnDestroy(); }
 
     public void OnePlayerGameClicked()
     {
@@ -112,3 +118,4 @@ public class MainMenuManager : Singleton<MainMenuManager>
         _selectLevelPanel.Close();
     }
 }
+

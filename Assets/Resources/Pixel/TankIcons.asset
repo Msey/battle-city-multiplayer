@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ec7914b6204217a3e21598e5b83116, type: 3}
+  m_Name: TankIcons
+  m_EditorClassIdentifier:
+  cursorA: {fileID: -7796361425198163249, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  cursorB: {fileID: 3916341296038405251, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  player: {fileID: -9014633916290698030, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  basic: {fileID: -2534140547667248635, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  fast: {fileID: -824939584623476113, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  power: {fileID: 3896138048248798770, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}
+  armor: {fileID: -2362808906179424877, guid: e0e78549e6927e04886d1de24bc73e08, type: 3}

@@ -1,4 +1,4 @@
-﻿using static GameConstants;
+using static GameConstants;
 using UnityEngine;
 
 public class GameInfo
@@ -32,14 +32,20 @@ public class GameInfo
 
 public static class GameProgress
 {
-    private const string BestScoreKey = "Classic.BestScore";
+    private const string BestScoreKey = "Classic.BestPoints.v2";
     private const string CompletedKey = "Classic.CompletedStages";
 
     public static int BestScore => PlayerPrefs.GetInt(BestScoreKey, 0);
-    private static int Completed => Mathf.Clamp(PlayerPrefs.GetInt(CompletedKey, 0), 0, LEVELS_COUNT);
+    public static int Completed => Mathf.Clamp(PlayerPrefs.GetInt(CompletedKey, 0), 0, LEVELS_COUNT);
 
     public static bool IsUnlocked(int stage) =>
         stage >= 0 && stage < LEVELS_COUNT && stage <= Completed;
+
+    public static int Points(EnemyTankType type) => type switch {
+        EnemyTankType.Basic => 100, EnemyTankType.Fast => 200,
+        EnemyTankType.Power => 300, EnemyTankType.Armor => 400,
+        _ => throw new System.ArgumentOutOfRangeException(nameof(type))
+    };
 
     public static void RecordScore(int score)
     {
@@ -55,3 +61,4 @@ public static class GameProgress
         PlayerPrefs.Save();
     }
 }
+

@@ -1,0 +1,34 @@
+name|English|Русский|简体中文|हिन्दी|Español|العربية|বাংলা|Português (Brasil)|Bahasa Indonesia|Nederlands|Türkçe|Polski|한국어|日本語
+new|New game|Новая игра|新游戏|नया खेल|Nueva partida|لعبة جديدة|নতুন খেলা|Novo jogo|Game baru|Nieuw spel|Yeni oyun|Nowa gra|새 게임|ニューゲーム
+resume|Continue|Продолжить|继续|जारी रखें|Continuar|متابعة|চালিয়ে যান|Continuar|Lanjutkan|Doorgaan|Devam et|Kontynuuj|계속하기|つづきから
+levels|Select stage|Выбор этапа|选择关卡|चरण चुनें|Elegir fase|اختر المرحلة|ধাপ বাছুন|Escolher fase|Pilih tahap|Kies niveau|Bölüm seç|Wybierz etap|스테이지 선택|ステージ選択
+settings|Settings|Настройки|设置|सेटिंग्स|Ajustes|الإعدادات|সেটিংস|Opções|Pengaturan|Instellingen|Ayarlar|Ustawienia|설정|設定
+sound|Sound|Звук|声音|ध्वनि|Sonido|الصوت|শব্দ|Som|Suara|Geluid|Ses|Dźwięk|소리|サウンド
+pad|D-pad|Крестовина|方向键|दिशा बटन|Cruceta|أزرار الاتجاه|দিক বোতাম|Direcional|Tombol arah|Richtingstoetsen|Yön tuşları|Krzyżak|십자키|十字キー
+stick|Joystick|Джойстик|摇杆|जॉयस्टिक|Palanca|عصا التحكم|জয়স্টিক|Analógico|Stik|Joystick|Oyun kolu|Drążek|조이스틱|スティック
+fast|Quick tally|Быстрый подсчёт|快速计分|तेज़ गिनती|Conteo rápido|عد سريع|দ্রুত গণনা|Contagem rápida|Hitung cepat|Snel tellen|Hızlı sayım|Szybkie liczenie|빠른 집계|高速集計
+controls|Controls|Управление|操作|नियंत्रण|Controles|التحكم|নিয়ন্ত্রণ|Controles|Kontrol|Besturing|Kontroller|Sterowanie|조작|操作
+back|Back|Назад|返回|वापस|Volver|رجوع|ফিরুন|Voltar|Kembali|Terug|Geri|Wstecz|뒤로|戻る
+pause|Paused|Пауза|暂停|विराम|Pausa|إيقاف مؤقت|বিরতি|Pausa|Jeda|Pauze|Duraklatıldı|Pauza|일시 정지|一時停止
+menu|Main menu|В меню|主菜单|मुख्य मेनू|Menú principal|القائمة الرئيسية|মূল মেনু|Menu principal|Menu utama|Hoofdmenu|Ana menü|Menu główne|메인 메뉴|メインメニュー
+retry|Retry|Заново|重试|फिर खेलें|Reintentar|إعادة المحاولة|আবার খেলুন|Tentar de novo|Coba lagi|Opnieuw|Tekrar dene|Ponów|다시 시도|再挑戦
+best|High score|Рекорд|最高分|सर्वश्रेष्ठ अंक|Récord|أعلى نتيجة|সেরা স্কোর|Recorde|Skor tertinggi|Topscore|En yüksek puan|Rekord|최고 점수|ハイスコア
+stage|Stage|Этап|关卡|चरण|Fase|المرحلة|ধাপ|Fase|Tahap|Niveau|Bölüm|Etap|스테이지|ステージ
+player|Player|Игрок|玩家|खिलाड़ी|Jugador|اللاعب|খেলোয়াড়|Jogador|Pemain|Speler|Oyuncu|Gracz|플레이어|プレイヤー
+points|PTS|ОЧК.|分|अंक|PTS|نقطة|পয়েন্ট|PTS|POIN|PNT|PUAN|PKT|점|点
+total|Total|Всего|总计|कुल|Total|المجموع|মোট|Total|Total|Totaal|Toplam|Razem|합계|合計
+lost|Game over|Поражение|游戏结束|खेल खत्म|Fin del juego|انتهت اللعبة|খেলা শেষ|Fim de jogo|Permainan usai|Spel voorbij|Oyun bitti|Koniec gry|게임 종료|ゲームオーバー
+won|Campaign clear|Кампания пройдена|通关成功|अभियान पूरा|Campaña completa|اكتملت الحملة|অভিযান সম্পূর্ণ|Campanha concluída|Kampanye selesai|Campagne voltooid|Sefer tamamlandı|Kampania ukończona|캠페인 완료|全ステージクリア
+record|New record|Новый рекорд|新纪录|नया रिकॉर्ड|Nuevo récord|رقم قياسي جديد|নতুন রেকর্ড|Novo recorde|Rekor baru|Nieuw record|Yeni rekor|Nowy rekord|신기록|新記録
+move|Move|Движение|移动|चाल|Mover|الحركة|চলুন|Mover|Gerak|Bewegen|Hareket|Ruch|이동|移動
+fire|Fire|Огонь|射击|गोली चलाएँ|Disparo|إطلاق النار|গুলি|Atirar|Tembak|Vuren|Ateş|Strzał|발사|射撃
+dead|Dead zone|Мёртвая зона|死区|निष्क्रिय क्षेत्र|Zona muerta|المنطقة الميتة|নিষ্ক্রিয় অঞ্চল|Zona morta|Zona mati|Dode zone|Ölü bölge|Martwa strefa|데드존|デッドゾーン
+swap|Swap sides|Поменять стороны|左右交换|जगह बदलें|Intercambiar|تبديل الجانبين|দিক বদলান|Trocar lados|Tukar sisi|Wisselen|Taraf değiştir|Zamień strony|좌우 전환|左右を交換
+reset|Reset|Сброс|重置|रीसेट|Restablecer|إعادة ضبط|রিসেট|Redefinir|Atur ulang|Herstellen|Sıfırla|Resetuj|초기화|リセット
+confirm|Leave this battle?|Покинуть бой?|退出战斗？|लड़ाई छोड़ें?|¿Salir del combate?|مغادرة المعركة؟|যুদ্ধ ছাড়বেন?|Sair da batalha?|Tinggalkan laga?|Gevecht verlaten?|Savaştan çıkılsın mı?|Opuścić bitwę?|전투 종료?|戦闘を終了しますか？
+yes|Yes|Да|是|हाँ|Sí|نعم|হ্যাঁ|Sim|Ya|Ja|Evet|Tak|예|はい
+skip|Skip|Пропустить|跳过|छोड़ें|Omitir|تخطي|এড়িয়ে যান|Pular|Lewati|Overslaan|Atla|Pomiń|건너뛰기|スキップ
+keys|Key bindings|Назначение клавиш|按键设置|कुंजी सेटिंग|Teclas|تعيين المفاتيح|কী সেটিংস|Teclas|Atur tombol|Toetsen|Tuşlar|Klawisze|키 설정|キー設定
+drag|Drag buttons|Перетащите кнопки|拖动按钮|बटन खींचें|Mover botones|اسحب الأزرار|বোতাম টানুন|Arraste os botões|Geser tombol|Sleep knoppen|Düğmeleri sürükle|Przesuń przyciski|버튼 이동|ボタンを移動
+logo|TANK CITY|Танковый город|坦克城|टैंक सिटी|Ciudad tanque|مدينة الدبابات|ট্যাঙ্ক সিটি|Cidade dos tanques|Kota Tank|Tankstad|Tank Şehri|Miasto czołgów|탱크 시티|タンクシティ
+language|Language|Язык|语言|भाषा|Idioma|اللغة|ভাষা|Idioma|Bahasa|Taal|Dil|Język|언어|言語

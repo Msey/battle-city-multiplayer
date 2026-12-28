@@ -39,6 +39,7 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
     private int levelEnemeyTanksCount;
 
 
+    public int RemainingEnemies => enemiesQueue.Count + livedEnemyTanksCount;
     public int LevelEnemeyTanksCount { get => levelEnemeyTanksCount; }
 
     public int MaxEnemyLivesTanksCount
@@ -561,7 +562,7 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
             return;
 
         EnemyTankType destroyedTankType = eventsArgs.Tank.TankType;
-        GameProgress.RecordScore(++LevelsManager.s_Instance.CurrentGameInfo.PlayerScores[tank.PlayerIndex]);
+        GameProgress.RecordScore(LevelsManager.s_Instance.CurrentGameInfo.PlayerScores[tank.PlayerIndex] += GameProgress.Points(destroyedTankType));
         PlayerKillsStatistic playerKillsStatistic = PlayersStatistic[tank.PlayerIndex];
         if (playerKillsStatistic.tanks.ContainsKey(destroyedTankType))
             playerKillsStatistic.tanks[destroyedTankType]++;
@@ -590,3 +591,6 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         spawnPoint.Spawn(SpawnEnemyTank);
     }
 }
+
+
+

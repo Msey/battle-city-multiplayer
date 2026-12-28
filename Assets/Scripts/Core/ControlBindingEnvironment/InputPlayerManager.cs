@@ -41,6 +41,7 @@ public class InputPlayerManager : PersistentSingleton<InputPlayerManager>
     }
     public void CancelBinding() => listening = -1;
 
+    public bool Listening => listening >= 0;
     void Listen()
     {
         var actions = inputPlayers[listening].PlayerActionSet;
@@ -60,7 +61,7 @@ public class InputPlayerManager : PersistentSingleton<InputPlayerManager>
         int i = listening;
         listening = -1;
         actions.Bind(pending, path);
-        labels[i][pending.ToString()].text = $"{pending}: {actions.Label(pending)}";
+        if (labels != null && labels[i].TryGetValue(pending.ToString(), out var label) && label) label.text = $"{pending}: {actions.Label(pending)}";
         OnKeyBindingAdded?.Invoke(i, EventArgs.Empty);
     }
 
@@ -99,3 +100,4 @@ public class InputPlayerManager : PersistentSingleton<InputPlayerManager>
             inputPlayers[tank.PlayerIndex].Tank = null;
     }
 }
+
