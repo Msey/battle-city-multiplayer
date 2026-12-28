@@ -73,7 +73,7 @@ public class InputPlayerManager : PersistentSingleton<InputPlayerManager>
         for (int i = 0; i < LevelsManager.s_Instance.CurrentGameInfo.PlayersCount; i++)
         {
             var player = inputPlayers[i];
-            if (player.Tank != null) player.Update(game.CanUserControlsTanks);
+            if (player.Tank != null) player.Update(game.CanControlTanks);
             else if (game.GameState == GameState.Started && !game.IsPaused &&
                 (player.PlayerActionSet.Pressed(ActionType.Fire, true) || player.PlayerActionSet.Pressed(ActionType.FireA, true)))
                 game.RespawnPlayer(i);

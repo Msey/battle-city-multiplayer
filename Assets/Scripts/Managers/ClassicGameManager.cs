@@ -94,10 +94,8 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         }
     }
 
-    public bool CanUserControlsTanks
-    {
-        get => !(isEagleDestroyed && !isAllEnemyTanksDestroyed) && !isPaused; 
-    }
+    public bool CanControlTanks => !IsPaused && !isEagleDestroyed &&
+        (GameState == GameState.Started || GameState == GameState.PreFinished);
 
     private bool isAllEnemyTanksDestroyed;
     private bool isEagleDestroyed;

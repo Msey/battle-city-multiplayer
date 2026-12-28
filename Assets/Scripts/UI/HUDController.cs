@@ -90,7 +90,9 @@ public class HUDController : MonoBehaviour
         }
 
         bool playing = state == GameState.Started;
-        if (mobile != null && (mobile.gameObject.activeSelf != playing || safe != ui.safe)) mobile.Show(playing, false);
+        bool showControls = Game.CanControlTanks;
+        if (mobile != null && (mobile.gameObject.activeSelf != showControls || safe != ui.safe))
+            mobile.Show(showControls, false);
         safe = ui.safe;
         int s = ui.scale;
 
