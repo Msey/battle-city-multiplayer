@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.Assertions;
-using InControl;
 
 public class MainMenuManager : Singleton<MainMenuManager>
 {
@@ -33,7 +32,7 @@ public class MainMenuManager : Singleton<MainMenuManager>
 
     public void Update()
     {
-        if (Input.GetKeyUp(KeyCode.Escape))
+        if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasReleasedThisFrame == true)
         {
             OnBackButtonClicked();
         }
@@ -108,6 +107,5 @@ public class MainMenuManager : Singleton<MainMenuManager>
         _settingCanvas.SetActive(false);
         _mainMenuCanvas.SetActive(false);
         _selectLevelPanel.Close();
-        TouchManager.Instance.controlsEnabled = false;
     }
 }

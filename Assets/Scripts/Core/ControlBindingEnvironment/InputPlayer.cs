@@ -1,41 +1,22 @@
-﻿using System;
-using InControl;
-using UnityEngine;
+﻿using static InputPlayerManager;
 using static GameConstants;
 
 public class InputPlayer
 {
     public InputPlayerActions PlayerActionSet { get; set; }
-    public bool EnabledController { get; set; }
-    public ITank Tank;
+    public PlayerTank Tank;
 
-    private string saveData;
     private Direction lastDirection;
-
-    void SaveBindings()
-    {
-        saveData = PlayerActionSet.Save();
-        PlayerPrefs.SetString("Bindings", saveData);
-    }
-
-    void LoadBindings()
-    {
-        if (PlayerPrefs.HasKey("Bindings"))
-        {
-            saveData = PlayerPrefs.GetString("Bindings");
-            PlayerActionSet.Load(saveData);
-        }
-    }
 
     public void Update(bool canUserControlsTanks)
     {
         if (!canUserControlsTanks)
         {
-            Tank.Stopped = true;
+            Tank.TankMovement.SetPlayerInput(false, false);
             return;
         }
 
-        if (PlayerActionSet.Fire.WasPressed || PlayerActionSet.FireA.IsPressed)
+        if (PlayerActionSet.Pressed(ActionType.Fire, true) || PlayerActionSet.Pressed(ActionType.FireA))
             Tank.Shoot();
 
         bool stopTank;
@@ -44,20 +25,20 @@ public class InputPlayer
             lastDirection =
             GetStandartDirection(out stopTank);
 
-        Tank.Stopped = stopTank;
+        Tank.TankMovement.SetPlayerInput(!stopTank, Tank.CanMove);
     }
 
     public Direction GetStandartDirection(out bool stopTank)
     {
         stopTank = false;
 
-        if (PlayerActionSet.Left.IsPressed)
+        if (PlayerActionSet.Pressed(ActionType.Left))
             return Direction.Left;
-        if (PlayerActionSet.Right.IsPressed)
+        if (PlayerActionSet.Pressed(ActionType.Right))
             return Direction.Right;
-        if (PlayerActionSet.Up.IsPressed)
+        if (PlayerActionSet.Pressed(ActionType.Up))
             return Direction.Up;
-        if (PlayerActionSet.Down.IsPressed)
+        if (PlayerActionSet.Pressed(ActionType.Down))
             return Direction.Down;
 
         stopTank = true;

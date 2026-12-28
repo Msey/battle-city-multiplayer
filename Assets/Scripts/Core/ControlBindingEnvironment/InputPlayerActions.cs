@@ -1,123 +1,61 @@
-﻿using InControl;
-using UnityEngine.Assertions;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using static InputPlayerManager;
 
-public class InputPlayerActions : PlayerActionSet
+public sealed class InputPlayerActions
 {
+    // Indexed by ActionType. Keep each gamepad assigned to its own player.
+    static readonly string[][] Keys = {
+        new[] {"leftCtrl", "space", "a", "d", "w", "s", "enter"},
+        new[] {"rightCtrl", "rightShift", "leftArrow", "rightArrow", "upArrow", "downArrow", "numpadEnter"}
+    };
+    static readonly string[] Pad = {"buttonSouth", "buttonEast", "dpad/left", "dpad/right", "dpad/up", "dpad/down", "start"};
+    static readonly string[] Stick = {"leftStick/left", "leftStick/right", "leftStick/up", "leftStick/down"};
+    readonly int index;
+    readonly string[] overrides = new string[Pad.Length];
 
-    public PlayerAction Left;
-    public PlayerAction Right;
-    public PlayerAction Up;
-    public PlayerAction Down;
-    public PlayerAction Fire;
-    public PlayerAction FireA;
-    public PlayerAction Start;
-    public PlayerTwoAxisAction Direction;
-
-    public PlayerAction PlayerAction(InputPlayerManager.ActionType action)
+    public InputPlayerActions(int index)
     {
-        switch (action)
+        this.index = index;
+        for (int i = 0; i < Pad.Length; i++)
+            overrides[i] = PlayerPrefs.GetString(Pref((ActionType)i));
+    }
+
+    string Pref(ActionType action) => $"controls.v2.{index}.{action}";
+    public void Bind(ActionType action, string path)
+    {
+        overrides[(int)action] = path;
+        PlayerPrefs.SetString(Pref(action), path);
+        PlayerPrefs.Save();
+    }
+
+    string KeyPath(int i) => index < Keys.Length ? Keys[index][i] : "";
+    public string Label(ActionType action)
+    {
+        int i = (int)action;
+        if (overrides[i].Length > 0) return overrides[i];
+        return index < Keys.Length ? KeyPath(i) : Pad[i];
+    }
+
+    public Gamepad Device => index < Gamepad.all.Count ? Gamepad.all[index] : null;
+
+    public bool Pressed(ActionType action, bool edge = false)
+    {
+        bool Read(InputDevice device, string path)
         {
-            case InputPlayerManager.ActionType.FireA:
-                return FireA;
-            case InputPlayerManager.ActionType.Fire:
-                return Fire;
-            case InputPlayerManager.ActionType.Left:
-                return Left;
-            case InputPlayerManager.ActionType.Right:
-                return Right;
-            case InputPlayerManager.ActionType.Up:
-                return Up;
-            case InputPlayerManager.ActionType.Down:
-                return Down;
-            case InputPlayerManager.ActionType.Start:
-                return Start;
+            if (device == null || path.Length == 0 || !(device.TryGetChildControl(path) is ButtonControl button))
+                return false;
+            return edge ? button.wasPressedThisFrame : button.isPressed;
         }
 
-        Assert.IsTrue(false);
-        return null;
-    }
-
-    public InputPlayerActions()
-    {
-        Left = CreatePlayerAction("Left");
-        Right = CreatePlayerAction("Right");
-        Up = CreatePlayerAction("Up");
-        Down = CreatePlayerAction("Down");
-        Fire = CreatePlayerAction("Fire");
-        FireA = CreatePlayerAction("FireA");
-        Start = CreatePlayerAction("Start");
-        Direction = CreateTwoAxisPlayerAction(Left, Right, Down, Up);
-    }
-
-    public static InputPlayerActions CreateWithKeyboardBindings()
-    {
-        var actions = GetDefaultBindingSettings();
-
-        actions.Up.AddDefaultBinding(Key.W);
-        actions.Down.AddDefaultBinding(Key.S);
-        actions.Left.AddDefaultBinding(Key.A);
-        actions.Right.AddDefaultBinding(Key.D);
-
-        actions.Fire.AddDefaultBinding(Key.Space);
-        actions.FireA.AddDefaultBinding(Key.LeftControl);
-        actions.Start.AddDefaultBinding(Key.PadEnter);
-
-        return actions;
-    }
-
-    public static InputPlayerActions CreateWithGamepadBindings()
-    {
-        var actions = GetDefaultBindingSettings();
-
-        actions.Up.AddDefaultBinding(InputControlType.LeftStickUp);
-        actions.Down.AddDefaultBinding(InputControlType.LeftStickDown);
-        actions.Left.AddDefaultBinding(InputControlType.LeftStickLeft);
-        actions.Right.AddDefaultBinding(InputControlType.LeftStickRight);
-
-        actions.Fire.AddDefaultBinding(InputControlType.Action2);
-        actions.FireA.AddDefaultBinding(InputControlType.Action1);
-        actions.Start.AddDefaultBinding(InputControlType.Start);
-
-#if UNITY_EDITOR
-        actions.Up.AddDefaultBinding(Key.W);
-        actions.Down.AddDefaultBinding(Key.S);
-        actions.Left.AddDefaultBinding(Key.A);
-        actions.Right.AddDefaultBinding(Key.D);
-
-        actions.Fire.AddDefaultBinding(Key.Space);
-        actions.FireA.AddDefaultBinding(Key.LeftControl);
-        actions.Start.AddDefaultBinding(Key.Return);
-#endif
-
-        return actions;
-    }
-
-    public static InputPlayerActions CreateWithEmptyBindings()
-    {
-        var actions = GetDefaultBindingSettings();
-
-        actions.Up.AddDefaultBinding(Key.None);
-        actions.Down.AddDefaultBinding(Key.None);
-        actions.Left.AddDefaultBinding(Key.None);
-        actions.Right.AddDefaultBinding(Key.None);
-
-        actions.Fire.AddDefaultBinding(Key.None);
-        actions.FireA.AddDefaultBinding(Key.None);
-
-        actions.Start.AddDefaultBinding(Key.None);
-
-        return actions;
-    }
-
-
-    private static InputPlayerActions GetDefaultBindingSettings()
-    {
-        var actions = new InputPlayerActions();
-
-        actions.ListenOptions.IncludeUnknownControllers = true;
-
-        actions.ListenOptions.MaxAllowedBindings = 1;
-
-        return actions;
+        if (index == 0 && TankTouchControl.Read(action, edge)) return true;
+        int i = (int)action;
+        string custom = overrides[i];
+        if (custom.Length > 0)
+            return custom.StartsWith("pad/") ? Read(Device, custom.Substring(4)) : Read(Keyboard.current, custom);
+        if (Read(Keyboard.current, KeyPath(i)) || Read(Device, Pad[i])) return true;
+        return action >= ActionType.Left && action <= ActionType.Down &&
+            Read(Device, Stick[i - (int)ActionType.Left]);
     }
 }

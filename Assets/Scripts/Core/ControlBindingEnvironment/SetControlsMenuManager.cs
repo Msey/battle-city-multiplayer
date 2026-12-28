@@ -15,12 +15,19 @@ public class SetControlsMenuManager : MonoBehaviour
 
     private void Start()
     {
-        playerManager = GameObject.Find("PlayerManager")
-            .GetComponent<InputPlayerManager>();
+        playerManager = InputPlayerManager.s_Instance;
 
         DefineKeyCodes();
         InputPlayerManager.OnKeyBindingAdded += FlushButtonBeingClicked;
     }
+
+    private void OnDisable()
+    {
+        if (playerManager) playerManager.CancelBinding();
+        if (buttonBeingClicked) FlushButtonBeingClicked(this, System.EventArgs.Empty);
+    }
+
+    private void OnDestroy() => InputPlayerManager.OnKeyBindingAdded -= FlushButtonBeingClicked;
 
     private void ChangeColor()
     {

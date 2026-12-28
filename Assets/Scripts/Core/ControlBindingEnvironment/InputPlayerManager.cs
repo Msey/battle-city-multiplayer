@@ -1,187 +1,101 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using InControl;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 using static GameConstants;
 
 public class InputPlayerManager : PersistentSingleton<InputPlayerManager>
 {
-    public bool IsBindingListening;
-    public Dictionary<string, Text>[] textComponents;
-
+    public enum ActionType { FireA, Fire, Left, Right, Up, Down, Start }
     public static event EventHandler OnKeyBindingAdded;
+    readonly InputPlayer[] inputPlayers = new InputPlayer[MAX_PLAYERS];
+    Dictionary<string, Text>[] labels;
+    int listening = -1;
+    ActionType pending;
 
-    private InputPlayer[] inputPlayers;
-
-    void Start()
+    protected override void Awake()
     {
-        inputPlayers = new InputPlayer[MAX_PLAYERS];
-
+        base.Awake();
+        if (s_Instance != this) return;
         for (int i = 0; i < inputPlayers.Length; i++)
-        {
-            var inputPlayer = new InputPlayer();
-
-            inputPlayer.PlayerActionSet = (i == 0)
-                ? InputPlayerActions.CreateWithGamepadBindings()
-                : InputPlayerActions.CreateWithEmptyBindings();
-
-            inputPlayers[i] = inputPlayer;
-        }
-
-        WireTankEvents();
-    }
-
-    public void AssignButtonTextComponents(Dictionary<string, Text>[] textComponents)
-    {
-        this.textComponents = textComponents;
-        for (int i = 0; i < inputPlayers.Length; i++)
-        {
-            int cached_index = i;
-            inputPlayers[i].EnabledController = true;
-
-            inputPlayers[i].PlayerActionSet.ListenOptions.OnBindingAdded += (action, binding) =>
-            {
-                var aName = action.Name;
-                var component = this.textComponents[cached_index][aName];
-                component.text = $"{aName}: {binding.Name}";
-                OnKeyBindingAdded?.Invoke(cached_index, EventArgs.Empty);
-            };
-        }
-    }
-
-    private void Update()
-    {
-        for (int playerIndex = 0; playerIndex < inputPlayers.Length; playerIndex++)
-        {
-            var input = inputPlayers[playerIndex];
-            if (input != null)
-            {
-                if (input.Tank != null)
-                    input.Update(ClassicGameManager.s_Instance.CanUserControlsTanks);
-                else if ((input.PlayerActionSet.Fire.WasPressed || input.PlayerActionSet.FireA.WasPressed) 
-                    && ClassicGameManager.s_Instance.GameState == GameState.Started)
-                    ClassicGameManager.s_Instance.RespawnPlayer(playerIndex);
-            }
-        }
-    }
-
-    public string GetPlayerActionCode(int playerNumber, ActionType actionType)
-    {
-        var player = inputPlayers[playerNumber];
-
-        switch (actionType)
-        {
-            case ActionType.FireA: return player.PlayerActionSet.FireA.Bindings[0].Name;
-            case ActionType.Fire: return player.PlayerActionSet.Fire.Bindings[0].Name;
-            case ActionType.Left: return player.PlayerActionSet.Left.Bindings[0].Name;
-            case ActionType.Right: return player.PlayerActionSet.Right.Bindings[0].Name;
-            case ActionType.Up: return player.PlayerActionSet.Up.Bindings[0].Name;
-            case ActionType.Down: return player.PlayerActionSet.Down.Bindings[0].Name;
-            case ActionType.Start: return player.PlayerActionSet.Start.Bindings[0].Name;
-        }
-
-        return null;
-    }
-
-    public void BindPlayerKeyCode(int playerIndex, ActionType actionType)
-    {
-        var player = inputPlayers[playerIndex];
-        PlayerAction playerAction = player.PlayerActionSet.PlayerAction(actionType);
-        if (playerAction == null)
-            return;
-
-        playerAction.ResetBindings();
-        playerAction.ListenForBindingReplacing(playerAction.Bindings[0]);
-    }
-
-    public enum ActionType
-    {
-        FireA,
-        Fire,
-        Left,
-        Right,
-        Up,
-        Down,
-        Start
-    }
-
-    public bool AnyPlayerActionWasPressed(ActionType action)
-    {
-        for (int playerIndex = 0; playerIndex < inputPlayers.Length; playerIndex++)
-        {
-            var player = inputPlayers[playerIndex];
-            PlayerAction playerAction = player.PlayerActionSet.PlayerAction(action);
-            if (playerAction.WasPressed)
-                return true;
-        }
-        return false;
-    }
-
-    public bool AnyPlayerActionIsPressed(ActionType action)
-    {
-        for (int playerIndex = 0; playerIndex < inputPlayers.Length; playerIndex++)
-        {
-            var player = inputPlayers[playerIndex];
-            PlayerAction playerAction = player.PlayerActionSet.PlayerAction(action);
-            if (playerAction.IsPressed)
-                return true;
-        }
-        return false;
-    }
-
-    private void OnApplicationQuit()
-    {
-        SaveBindings();
-    }
-
-    string saveData = string.Empty;
-
-    void SaveBindings()
-    {
-        for (int i = 0; i < inputPlayers.Length; i++)
-        {
-            saveData = inputPlayers[i].PlayerActionSet.Save();
-            PlayerPrefs.SetString("binding_control_" + i, saveData);
-        }
-    }
-
-
-    void LoadBindings()
-    {
-        for (int i = 0; i < inputPlayers.Length; i++)
-        {
-            if (PlayerPrefs.HasKey("binding_control_" + i))
-            {
-                saveData = PlayerPrefs.GetString("binding_control_" + i);
-                inputPlayers[i].PlayerActionSet.Load(saveData);
-            }
-        }
-    }
-
-    private void WireTankEvents()
-    {
+            inputPlayers[i] = new InputPlayer { PlayerActionSet = new InputPlayerActions(i) };
         PlayerTank.TankCreated += OnPlayerTankCreated;
         PlayerTank.TankDestroyed += OnPlayerTankDestroyed;
     }
 
+    protected override void OnDestroy()
+    {
+        PlayerTank.TankCreated -= OnPlayerTankCreated;
+        PlayerTank.TankDestroyed -= OnPlayerTankDestroyed;
+        base.OnDestroy();
+    }
+
+    public void AssignButtonTextComponents(Dictionary<string, Text>[] components) => labels = components;
+    public string GetPlayerActionCode(int i, ActionType action) => inputPlayers[i].PlayerActionSet.Label(action);
+    public void BindPlayerKeyCode(int i, ActionType action)
+    {
+        listening = i;
+        pending = action;
+    }
+    public void CancelBinding() => listening = -1;
+
+    void Listen()
+    {
+        var actions = inputPlayers[listening].PlayerActionSet;
+        string path = null;
+        if (Keyboard.current != null)
+            foreach (var key in Keyboard.current.allKeys)
+                if (key.wasPressedThisFrame) { path = key.name; break; }
+        var pad = actions.Device;
+        if (pad != null)
+            foreach (var control in pad.allControls)
+                if (control is ButtonControl button && button.wasPressedThisFrame)
+                {
+                    path = "pad/" + button.path.Substring(pad.path.Length + 1);
+                    break;
+                }
+        if (path == null) return;
+        int i = listening;
+        listening = -1;
+        actions.Bind(pending, path);
+        labels[i][pending.ToString()].text = $"{pending}: {actions.Label(pending)}";
+        OnKeyBindingAdded?.Invoke(i, EventArgs.Empty);
+    }
+
+    void Update()
+    {
+        if (listening >= 0) { Listen(); return; }
+        var game = ClassicGameManager.s_Instance;
+        if (!game || !LevelsManager.s_Instance) return;
+        for (int i = 0; i < LevelsManager.s_Instance.CurrentGameInfo.PlayersCount; i++)
+        {
+            var player = inputPlayers[i];
+            if (player.Tank != null) player.Update(game.CanUserControlsTanks);
+            else if (game.GameState == GameState.Started && !game.IsPaused &&
+                (player.PlayerActionSet.Pressed(ActionType.Fire, true) || player.PlayerActionSet.Pressed(ActionType.FireA, true)))
+                game.RespawnPlayer(i);
+        }
+    }
+
+    public bool AnyPlayerActionWasPressed(ActionType action)
+    {
+        foreach (var player in inputPlayers)
+            if (player.PlayerActionSet.Pressed(action, true)) return true;
+        return false;
+    }
+
     void OnPlayerTankCreated(object sender, EventArgs e)
     {
-        var lastCreatedTank = (PlayerTank)sender;
-
-        if (Utils.InRange(0, lastCreatedTank.PlayerIndex, GameConstants.MAX_PLAYERS))
-        {
-            inputPlayers[lastCreatedTank.PlayerIndex].Tank = lastCreatedTank;
-        }
+        var tank = (PlayerTank)sender;
+        inputPlayers[tank.PlayerIndex].Tank = tank;
     }
 
     void OnPlayerTankDestroyed(object sender, EventArgs e)
     {
-        var lastDestroyedTank = (PlayerTank)sender;
-
-        if (Utils.InRange(0, lastDestroyedTank.PlayerIndex, GameConstants.MAX_PLAYERS))
-        {
-            inputPlayers[lastDestroyedTank.PlayerIndex].Tank = null;
-        }
+        var tank = (PlayerTank)sender;
+        if (ReferenceEquals(inputPlayers[tank.PlayerIndex].Tank, tank))
+            inputPlayers[tank.PlayerIndex].Tank = null;
     }
 }

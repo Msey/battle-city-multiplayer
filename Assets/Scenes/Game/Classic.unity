@@ -1924,16 +1924,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 514478461}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
-  m_SubmitButton: Submit
-  m_CancelButton: Cancel
-  m_InputActionsPerSecond: 10
-  m_RepeatDelay: 0.5
-  m_ForceModuleActive: 0
 --- !u!114 &514478463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3322,7 +3315,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 4de4e5b3169437547b0dd094664f481a, type: 3}
     m_FontSize: 14
     m_FontStyle: 0
     m_BestFit: 0
@@ -4575,6 +4568,12 @@ MonoBehaviour:
     armorTanksCount: 3
     levelPrefab: {fileID: 973252601460626924, guid: 6aad5f9707ee97448aef883405e295b9,
       type: 3}
+  - basicTanksCount: 8
+    fastTanksCount: 6
+    powerTanksCount: 3
+    armorTanksCount: 3
+    levelPrefab: {fileID: 973252601460626924, guid: 59456e4aa6d54c30904a35d84fcfa24e,
+      type: 3}
   gameState: 0
 --- !u!4 &1368127346
 Transform:
@@ -4703,6 +4702,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   notStartedCanvas: {fileID: 1158010248}
   inGameCanvas: {fileID: 1636713281}
+  stickRing: {fileID: 21300000, guid: 36eda93a13e69ca48a9f03036f22c311, type: 3}
+  stickKnob: {fileID: 21300000, guid: 5c1735aecd2bb7b48a7d2bdd5662dd24, type: 3}
+  shootButton: {fileID: 21300000, guid: a5f581275c8eaa54dbb0f16ccab66140, type: 3}
   finishedCanvas: {fileID: 1523495645}
   currentStageHUDTexts:
   - {fileID: 2137236124}

@@ -7,8 +7,12 @@ using static GameConstants;
 [RequireComponent(typeof(CircleCollider2D), typeof(Animator))]
 public class TankMovement : MonoBehaviour
 {
-    //256px tank = 0.16 unity
-    //1px dendy tank = 0,000625 unity
+    // One map cell spans eight original pixels.
+    const int SlideFrames = 28;
+    const float SlideStep = CELL_SIZE / 8f * 21f / SlideFrames;
+    int iceMask;
+    int slideFramesLeft;
+    float slideFrameProgress;
 
     [SerializeField]
     Direction direction;
@@ -60,7 +64,8 @@ public class TankMovement : MonoBehaviour
                     animator.SetFloat("Velocity", 0.0f);
                 else
                     animator.SetFloat("Velocity", Velocity);
-                UpdateAnimator();
+                if (!stopped || slideFramesLeft == 0)
+                    UpdateAnimator();
             }
         }
     }
@@ -84,20 +89,77 @@ public class TankMovement : MonoBehaviour
     private void Awake()
     {
         circleCollider = GetComponent<CircleCollider2D>();
+        iceMask = LayerMask.GetMask("Ice");
         animator = GetComponent<Animator>();
         animator.SetFloat("Velocity", 0.0f);
         animator.SetInteger("Direction", DirectionAnimationValue(direction));
         obstaclesMask = LayerMask.GetMask("Water", "Brick", "Concrete", "LevelBorder", "Tank", "EagleFortress");
     }
 
+    bool OnIce() => Physics2D.OverlapPoint(transform.position, iceMask) != null;
+
+    public void SetPlayerInput(bool moving, bool canMove)
+    {
+        if (!canMove || BlockMovement)
+        {
+            slideFramesLeft = 0;
+            Stopped = true;
+            return;
+        }
+
+        if (moving == !Stopped)
+            return;
+
+        if (moving)
+        {
+            if (slideFramesLeft == 0 && OnIce())
+                AudioManager.s_Instance.PlayFxClip(AudioManager.AudioClipType.Ice);
+            slideFramesLeft = 0;
+        }
+        else if (OnIce())
+        {
+            slideFramesLeft = SlideFrames;
+            slideFrameProgress = 0f;
+        }
+
+        // Stopped controls both engine audio and track animation during coasting.
+        Stopped = !moving;
+    }
+
     void Update()
     {
         hasBarrier = false;
-        if (Stopped)
+        if (!Stopped)
+        {
+            Move(Velocity * Time.deltaTime);
+            return;
+        }
+
+        if (slideFramesLeft == 0)
             return;
 
+        if (BlockMovement || !OnIce())
+        {
+            slideFramesLeft = 0;
+            return;
+        }
+
+        slideFrameProgress += Time.deltaTime * 60f;
+        // Allow for rounding when several render frames add up to one NTSC tick.
+        while (slideFramesLeft > 0 && slideFrameProgress >= 1f - 0.00001f)
+        {
+            slideFrameProgress -= 1f;
+            slideFramesLeft--;
+            Move(SlideStep);
+            if (hasBarrier || !OnIce())
+                slideFramesLeft = 0;
+        }
+    }
+
+    void Move(float distance)
+    {
         Vector2 oldCellPosition = CellPosition();
-        transform.position = (Vector2)transform.position + Velocity * GameUtils.DirectionVector(Direction) * Time.deltaTime;
+        transform.position = (Vector2)transform.position + distance * GameUtils.DirectionVector(Direction);
         UpdateColliderPosition();
 
         Collider2D[] obstacles = Physics2D.OverlapCircleAll(FrontCellPosition(), ColliderScaledRadius(), obstaclesMask);

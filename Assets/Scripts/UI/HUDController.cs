@@ -1,10 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Assertions;
 using System.Collections;
-using InControl;
 using TMPro;
 using static GameConstants;
 
@@ -12,6 +11,7 @@ public class HUDController : MonoBehaviour
 {
     public GameObject notStartedCanvas;
     public GameObject inGameCanvas;
+    [SerializeField] private Sprite stickRing, stickKnob, shootButton;
     public GameObject finishedCanvas;
 
     [SerializeField]
@@ -44,6 +44,7 @@ public class HUDController : MonoBehaviour
 
         Assert.IsNotNull(curtain);
 
+        TankTouchControl.Create(inGameCanvas.transform, stickRing, stickKnob, shootButton);
         tanksIcons = new List<GameObject>();
         Assert.IsNotNull(tanksPrefab);
         Assert.IsNotNull(livesPanels);
@@ -64,10 +65,12 @@ public class HUDController : MonoBehaviour
 
     private void OnDestroy()
     {
+        EnemyTank.TankCreated -= OnEnemyTankCreated;
+        if (!ClassicGameManager.s_InstanceExists) return;
         ClassicGameManager.s_Instance.GameStateChanged -= OnGameStateChanged;
         ClassicGameManager.s_Instance.IsPausedChanged -= OnPauseChanged;
         ClassicGameManager.s_Instance.TotalLivesChanged -= OnPlayerLivesChanged;
-        EnemyTank.TankCreated -= OnEnemyTankCreated;
+
     }
 
     public void OnBackToMenuClicked()
@@ -131,7 +134,6 @@ public class HUDController : MonoBehaviour
 
         notStartedCanvas.SetActive(gameState == GameState.NotStarted || gameState == GameState.Loading);
         inGameCanvas.SetActive(gameState == GameState.Started || gameState == GameState.PreFinished);
-        TouchManager.Instance.controlsEnabled = inGameCanvas.activeSelf;
         finishedCanvas.SetActive(gameState == GameState.Finished);
         pausePanel.SetActive(ClassicGameManager.s_Instance.IsPaused);
     }
