@@ -43,8 +43,8 @@ public class SelectLevelPanel : MonoBehaviour
 
     public void Open()
     {
-        RegeneratePanel();
         gameObject.SetActive(true);
+        RegeneratePanel();
     }
 
     public void Close()
@@ -86,7 +86,7 @@ public class SelectLevelPanel : MonoBehaviour
 
             LevelButton currentButton = Instantiate(_levelButtonPrefab, _levelButtonsLayout).GetComponent<LevelButton>();
             currentButton.Level = levelIndex;
-            currentButton.Locked = false;
+            currentButton.Locked = !GameProgress.IsUnlocked(levelIndex);
             currentButton.OnSelect = OnLevelSelection;
             _levelButtonsList.Add(currentButton);
         }
@@ -97,6 +97,9 @@ public class SelectLevelPanel : MonoBehaviour
 
     private void OnLevelSelection(SelectionButtonTrigger trigger)
     {
+        if (!GameProgress.IsUnlocked(trigger.Level))
+            return;
+
         LevelsManager.s_Instance.CurrentGameInfo = new GameInfo();
         LevelsManager.s_Instance.CurrentGameInfo.PlayersCount = 1;
         LevelsManager.s_Instance.CurrentGameInfo.CurrentStage = trigger.Level;

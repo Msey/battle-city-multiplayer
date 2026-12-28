@@ -9,6 +9,8 @@ public class MainMenuManager : Singleton<MainMenuManager>
     private GameObject _settingCanvas;
     [SerializeField]
     private SelectLevelPanel _selectLevelPanel;
+    [SerializeField]
+    private TMPro.TMP_Text _bestScoreText;
 
     private enum CanvasType
     { 
@@ -91,6 +93,7 @@ public class MainMenuManager : Singleton<MainMenuManager>
     public void OpenMainMenu()
     {
         HideAllCanvases();
+        _bestScoreText.text = $"HI- {GameProgress.BestScore}";
         _mainMenuCanvas.SetActive(true);
         _currentCanvas = CanvasType.MainMenu;
     }

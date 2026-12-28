@@ -1,4 +1,5 @@
 ﻿using static GameConstants;
+using UnityEngine;
 
 public class GameInfo
 {
@@ -13,11 +14,12 @@ public class GameInfo
         get => currentStage;
         set
         {
-            if (value < 0)
+            if (!GameProgress.IsUnlocked(value))
                 return;
             currentStage = value;
         }
     }
+    public readonly int[] PlayerScores = new int[MAX_PLAYERS];
     public int PlayersCount { get; set; }
     public bool IsFirstGame { get; set; }
     public bool IsGameOver { get; set; }
@@ -26,4 +28,30 @@ public class GameInfo
     public bool[] PrevLevelPlayerTankLiving = new bool[MAX_PLAYERS] { true, true, true, true };
     public PlayerTankStaticCharacteristicSet[] PrevLevelPlayerTankCharacteristic = new PlayerTankStaticCharacteristicSet[MAX_PLAYERS];
 
+}
+
+public static class GameProgress
+{
+    private const string BestScoreKey = "Classic.BestScore";
+    private const string CompletedKey = "Classic.CompletedStages";
+
+    public static int BestScore => PlayerPrefs.GetInt(BestScoreKey, 0);
+    private static int Completed => Mathf.Clamp(PlayerPrefs.GetInt(CompletedKey, 0), 0, LEVELS_COUNT);
+
+    public static bool IsUnlocked(int stage) =>
+        stage >= 0 && stage < LEVELS_COUNT && stage <= Completed;
+
+    public static void RecordScore(int score)
+    {
+        if (score > BestScore)
+            PlayerPrefs.SetInt(BestScoreKey, score);
+    }
+
+    public static void FinishStage(GameInfo game)
+    {
+        if (!game.IsGameOver && game.CurrentStage == Completed)
+            PlayerPrefs.SetInt(CompletedKey, game.CurrentStage + 1);
+
+        PlayerPrefs.Save();
+    }
 }

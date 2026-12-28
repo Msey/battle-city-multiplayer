@@ -1943,7 +1943,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HI- 20000
+  m_text: HI- 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d68afae8000b78d498fc94ab0548ad2e, type: 2}
   m_sharedMaterial: {fileID: 5897084008039655424, guid: d68afae8000b78d498fc94ab0548ad2e,
@@ -4562,6 +4562,7 @@ MonoBehaviour:
   _mainMenuCanvas: {fileID: 33838132}
   _settingCanvas: {fileID: 1254187740}
   _selectLevelPanel: {fileID: 1338314666}
+  _bestScoreText: {fileID: 524864365}
 --- !u!1 &1113394446
 GameObject:
   m_ObjectHideFlags: 0

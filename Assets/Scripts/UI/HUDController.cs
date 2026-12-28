@@ -273,7 +273,7 @@ public class HUDController : MonoBehaviour
         }
 
         yield return new WaitForSeconds(3.0f);
-        if (currentGameInfo.IsGameOver)
+        if (currentGameInfo.IsGameOver || currentGameInfo.CurrentStage == LEVELS_COUNT - 1)
         {
             LevelsManager.s_Instance.OpenMainMenu();
         }

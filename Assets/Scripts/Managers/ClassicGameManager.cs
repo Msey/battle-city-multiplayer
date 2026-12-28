@@ -452,7 +452,8 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         foreach (PlayerTank playerTank in ClassicGameManager.s_Instance.ActivePlayerTanks)
             currentGameInfo.PrevLevelPlayerTankCharacteristic[playerTank.PlayerIndex] = playerTank.Characteristics.ExportStaticCharacteristic();
 
-        currentGameInfo.IsGameOver = isEagleDestroyed || ActivePlayerTanks.Count == 0;
+        currentGameInfo.IsGameOver = !isAllEnemyTanksDestroyed || isEagleDestroyed || ActivePlayerTanks.Count == 0;
+        GameProgress.FinishStage(currentGameInfo);
         GameState = GameState.Finished;
     }
 
@@ -560,6 +561,7 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
             return;
 
         EnemyTankType destroyedTankType = eventsArgs.Tank.TankType;
+        GameProgress.RecordScore(++LevelsManager.s_Instance.CurrentGameInfo.PlayerScores[tank.PlayerIndex]);
         PlayerKillsStatistic playerKillsStatistic = PlayersStatistic[tank.PlayerIndex];
         if (playerKillsStatistic.tanks.ContainsKey(destroyedTankType))
             playerKillsStatistic.tanks[destroyedTankType]++;
