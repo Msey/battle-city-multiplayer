@@ -6,6 +6,8 @@ using static InputPlayerManager;
 public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPointerUpHandler,
     IDragHandler, IInitializePotentialDragHandler
 {
+    static readonly ActionType[] Directions = { ActionType.Up, ActionType.Left, ActionType.Down, ActionType.Right };
+
     static TankTouchControl stick, fire;
     MobileControls layout;
     Image image, knob;
@@ -15,6 +17,7 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
     int? pointer;
     Vector2 offset;
     bool pad;
+
     public RectTransform Rect => image.rectTransform;
 
     public static TankTouchControl Create(MobileControls owner, Sprite sprite, Sprite handle = null)
@@ -42,7 +45,10 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
                 control.arrows[i] = arm;
             }
         }
-        else fire = control;
+        else
+        {
+            fire = control;
+        }
         return control;
     }
 
@@ -51,8 +57,9 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
         Release();
         Rect.sizeDelta = Vector2.one * size;
         pad = usePad && knob;
-        image.color = new Color(1,1,1,pad ? 0 : .8f);
+        image.color = new Color(1, 1, 1, pad ? 0 : .8f);
         if (!knob) return;
+
         knob.rectTransform.sizeDelta = Vector2.one * size * .4f;
         knob.gameObject.SetActive(!pad);
         foreach (var arm in arrows)
@@ -77,7 +84,10 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
         pointer = e.pointerId;
         offset = (Vector2)Rect.position - e.position;
         if (layout.Editing) return;
-        if (knob) OnDrag(e);
+        if (knob)
+        {
+            OnDrag(e);
+        }
         else
         {
             SetHeld(ActionType.FireA);
@@ -88,8 +98,13 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
     public void OnDrag(PointerEventData e)
     {
         if (pointer != e.pointerId) return;
-        if (layout.Editing) { layout.Move(this, e.position + offset); return; }
+        if (layout.Editing)
+        {
+            layout.Move(this, e.position + offset);
+            return;
+        }
         if (!knob) return;
+
         var axis = (e.position - (Vector2)Rect.position) / Rect.rect.width;
         knob.rectTransform.anchoredPosition = Vector2.ClampMagnitude(axis, .3f) * Rect.rect.width;
         if (axis.magnitude < (pad ? .15f : layout.DeadZone)) SetHeld(null);
@@ -97,21 +112,31 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
         else SetHeld(axis.y > 0 ? ActionType.Up : ActionType.Down);
     }
 
-    static readonly ActionType[] Directions = { ActionType.Up, ActionType.Left, ActionType.Down, ActionType.Right };
-
     void SetHeld(ActionType? value)
     {
         if (value.HasValue && held != value) pressedFrame = Time.frameCount;
         held = value;
         if (arrows == null) return;
         for (int i = 0; i < arrows.Length; i++)
-            arrows[i].color = value == Directions[i] ? new Color32(21,179,164,255) : new Color32(37,76,108,235);
+            arrows[i].color = value == Directions[i] ? new Color32(21, 179, 164, 255) : new Color32(37, 76, 108, 235);
     }
 
-    public void OnPointerUp(PointerEventData e) { if (pointer == e.pointerId) Release(); }
+    public void OnPointerUp(PointerEventData e)
+    {
+        if (pointer == e.pointerId) Release();
+    }
+
     void OnDisable() => Release();
-    void OnApplicationFocus(bool focus) { if (!focus) Release(); }
-    void OnApplicationPause(bool paused) { if (paused) Release(); }
+
+    void OnApplicationFocus(bool focus)
+    {
+        if (!focus) Release();
+    }
+
+    void OnApplicationPause(bool paused)
+    {
+        if (paused) Release();
+    }
 
     void Release()
     {
@@ -119,6 +144,6 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
         if (!image) return;
         SetHeld(null);
         if (knob) knob.rectTransform.anchoredPosition = Vector2.zero;
-        else image.color = new Color(1,1,1,.8f);
+        else image.color = new Color(1, 1, 1, .8f);
     }
 }

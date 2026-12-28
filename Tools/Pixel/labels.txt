@@ -1,3 +1,4 @@
+# languages: en ru zh hi es ar bn pt id nl tr pl ko ja
 name|English|Русский|简体中文|हिन्दी|Español|العربية|বাংলা|Português (Brasil)|Bahasa Indonesia|Nederlands|Türkçe|Polski|한국어|日本語
 new|New game|Новая игра|新游戏|नया खेल|Nueva partida|لعبة جديدة|নতুন খেলা|Novo jogo|Game baru|Nieuw spel|Yeni oyun|Nowa gra|새 게임|ニューゲーム
 resume|Continue|Продолжить|继续|जारी रखें|Continuar|متابعة|চালিয়ে যান|Continuar|Lanjutkan|Doorgaan|Devam et|Kontynuuj|계속하기|つづきから

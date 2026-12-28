@@ -1,62 +1,120 @@
-// Run from project root, with @napi-rs/canvas 0.1.80 and Google Fonts variable TTFs in Library/fonts.
-const fs=require('fs'), assert=require('assert')
-const {CanvasElement:Canvas,GlobalFonts:g}=require(process.env.CANVAS_NATIVE || '@napi-rs/canvas/js-binding')
+// Generates pixel label atlases (Assets/Resources/Pixel) and the language list
+// (Assets/Scripts/UI/PixelLocalization.Generated.cs) from Tools/Pixel/labels.txt.
+// Run from the project root with @napi-rs/canvas 0.1.80 installed and Google Fonts TTFs in Library/fonts.
+const fs = require('fs')
+const assert = require('assert')
+const { CanvasElement: Canvas, GlobalFonts: g } = require(process.env.CANVAS_NATIVE || '@napi-rs/canvas/js-binding')
 g.loadFontsFromDir('Library/fonts')
-const rows=fs.readFileSync('Tools/Pixel/labels.txt','utf8').trim().split(/\r?\n/).map(x=>x.split('|'))
-const locales='en ru zh hi es ar bn pt id nl tr pl ko ja'.split(' ')
-const special={zh:'SC',ko:'KR',ja:'JP',hi:'Devanagari',bn:'Bengali',ar:'Arabic'}
-const dir='Assets/Resources/Pixel/'
-fs.mkdirSync(dir,{recursive:true})
-const gallery=new Canvas(7*420,Math.ceil(rows.length/1)*2*32), view=gallery.getContext('2d')
-view.fillStyle='#111627';view.fillRect(0,0,gallery.width,gallery.height)
-const scratch=new Canvas(512,80), c=scratch.getContext('2d')
-function render(str,lang){
- const family=special[lang]?'Noto Sans '+special[lang]:'Press Start 2P'
- c.clearRect(0,0,512,80)
- c.font=(['zh','ja','ko'].includes(lang)?'bold ':'')+(special[lang]?22:16)+'px "'+family+'"'
- c.textAlign='left'; c.direction=lang==='ar'?'rtl':'ltr'
- c.fillStyle='white'; c.fillText(str,12,48)
- const data=c.getImageData(0,0,512,80)
- let l=512,t=80,r=0,b=0
- for(let y=0;y<80;y++)for(let x=0;x<512;x++){
-   const off=(512*y+x)*4+3
-   if(data.data[off]>=100){data.data[off]=255;l=Math.min(x,l);r=Math.max(x,r);b=Math.max(y,b);t=Math.min(y,t)}
-   else data.data[off]=0
- }
- assert(l>0&&r<511&&t>0&&b<79&&r>=l,str)
- c.putImageData(data,0,0)
- return c.getImageData(l,t,r-l+1,b-t+1)
-}
-function atlas(lang,entries){
- const a=new Canvas(1024,512),ctx=a.getContext('2d')
- let x=1,y=1,h=0, lines=[]
- for(const [key,str,code] of entries){
-  const img=render(str,code)
-  if(x+img.width>=1024){x=1;y+=h+2;h=0}
-  assert(y+img.height<512)
-  ctx.putImageData(img,x,y)
-  lines.push([key,x,y,img.width,img.height].join(' '))
-  x+=img.width+2;h=Math.max(h,img.height)
- }
- const pixels=ctx.getImageData(0,0,1024,512).data
- for(let i=3;i<pixels.length;i+=4)assert(pixels[i]===0||pixels[i]===255)
- fs.writeFileSync(dir+lang+'.bytes',a.toBuffer('image/png'))
- fs.writeFileSync(dir+lang+'Index.txt',lines.join('\n'))
-}
-locales.forEach((code,i)=>{
- const entries=rows.map((row,j)=>{
-  assert.equal(row.length,15)
-  const str=row[i+1].toLocaleUpperCase(code),img=render(str,code)
-  assert(img.width<418&&img.height<=32,str)
-  view.putImageData(img,3+i%7*420,(j+Math.floor(i/7)*rows.length)*32+Math.floor((32-img.height)/2))
-  return [row[0],str,code]
- })
- atlas(code,entries)
+
+const LABELS_PATH = 'Tools/Pixel/labels.txt'
+const OUTPUT_DIR = 'Assets/Resources/Pixel/'
+const GENERATED_LANGUAGES = 'Assets/Scripts/UI/PixelLocalization.Generated.cs'
+const LANGUAGE_HEADER = /^#\s*languages:\s*([a-z]{2}(?:\s+[a-z]{2})*)$/
+const SPECIAL_FONTS = { zh: 'SC', ko: 'KR', ja: 'JP', hi: 'Devanagari', bn: 'Bengali', ar: 'Arabic' }
+const GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-/%?!.:'
+
+const source = fs.readFileSync(LABELS_PATH, 'utf8').trim().split(/\r?\n/)
+const header = source[0].match(LANGUAGE_HEADER)
+assert(header, 'labels.txt must start with "# languages: en ru ..."')
+const locales = header[1].split(/\s+/)
+assert.strictEqual(new Set(locales).size, locales.length, 'Duplicate language code in labels.txt header')
+const rows = source.slice(1).map(line => line.split('|'))
+rows.forEach((row, index) => {
+  assert.strictEqual(row.length, locales.length + 1, `labels.txt line ${index + 2} must have ${locales.length + 1} columns`)
+  assert(row[0].length > 0, `labels.txt line ${index + 2} has an empty key`)
 })
-atlas('common',[...locales.map((l,i)=>[l,rows[0][i+1].toLocaleUpperCase(l),l]),...Array.from('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-/%?!.:',ch=>[ch,ch,'en']),['title','TANK CITY','en']])
-fs.writeFileSync('Tools/Pixel/gallery.png',gallery.toBuffer('image/png'))
-console.log(rows.length*14,'labels, binary alpha')
+const keys = rows.map(row => row[0])
+assert.strictEqual(new Set(keys).size, keys.length, 'Duplicate label key in labels.txt')
+assert(!keys.some(key => key.startsWith('lang.')), 'Label keys must not use the reserved "lang." prefix')
 
+fs.mkdirSync(OUTPUT_DIR, { recursive: true })
+const gallery = new Canvas(7 * 420, rows.length * 2 * 32)
+const view = gallery.getContext('2d')
+view.fillStyle = '#111627'
+view.fillRect(0, 0, gallery.width, gallery.height)
+const scratch = new Canvas(512, 80)
+const context = scratch.getContext('2d')
 
+function render(str, lang) {
+  const family = SPECIAL_FONTS[lang] ? 'Noto Sans ' + SPECIAL_FONTS[lang] : 'Press Start 2P'
+  context.clearRect(0, 0, 512, 80)
+  context.font = (['zh', 'ja', 'ko'].includes(lang) ? 'bold ' : '') + (SPECIAL_FONTS[lang] ? 22 : 16) + 'px "' + family + '"'
+  context.textAlign = 'left'
+  context.direction = lang === 'ar' ? 'rtl' : 'ltr'
+  context.fillStyle = 'white'
+  context.fillText(str, 12, 48)
+  const data = context.getImageData(0, 0, 512, 80)
+  let left = 512, top = 80, right = 0, bottom = 0
+  for (let y = 0; y < 80; y++) {
+    for (let x = 0; x < 512; x++) {
+      const offset = (512 * y + x) * 4 + 3
+      if (data.data[offset] >= 100) {
+        data.data[offset] = 255
+        left = Math.min(x, left)
+        right = Math.max(x, right)
+        bottom = Math.max(y, bottom)
+        top = Math.min(y, top)
+      } else {
+        data.data[offset] = 0
+      }
+    }
+  }
+  assert(left > 0 && right < 511 && top > 0 && bottom < 79 && right >= left, str)
+  context.putImageData(data, 0, 0)
+  return context.getImageData(left, top, right - left + 1, bottom - top + 1)
+}
 
+function atlas(lang, entries) {
+  const canvas = new Canvas(1024, 512)
+  const ctx = canvas.getContext('2d')
+  let x = 1, y = 1, rowHeight = 0
+  const lines = []
+  for (const [key, str, code] of entries) {
+    const image = render(str, code)
+    if (x + image.width >= 1024) {
+      x = 1
+      y += rowHeight + 2
+      rowHeight = 0
+    }
+    assert(y + image.height < 512)
+    ctx.putImageData(image, x, y)
+    lines.push([key, x, y, image.width, image.height].join(' '))
+    x += image.width + 2
+    rowHeight = Math.max(rowHeight, image.height)
+  }
+  const pixels = ctx.getImageData(0, 0, 1024, 512).data
+  for (let i = 3; i < pixels.length; i += 4) assert(pixels[i] === 0 || pixels[i] === 255)
+  fs.writeFileSync(OUTPUT_DIR + lang + '.bytes', canvas.toBuffer('image/png'))
+  fs.writeFileSync(OUTPUT_DIR + lang + 'Index.txt', lines.join('\n'))
+}
 
+locales.forEach((code, column) => {
+  const entries = rows.map((row, rowIndex) => {
+    const str = row[column + 1].toLocaleUpperCase(code)
+    const image = render(str, code)
+    assert(image.width < 418 && image.height <= 32, str)
+    view.putImageData(image, 3 + (column % 7) * 420, (rowIndex + Math.floor(column / 7) * rows.length) * 32 + Math.floor((32 - image.height) / 2))
+    return [row[0], str, code]
+  })
+  atlas(code, entries)
+})
+
+atlas('common', [
+  ...locales.map((code, column) => ['lang.' + code, rows[0][column + 1].toLocaleUpperCase(code), code]),
+  ...Array.from(GLYPHS, ch => [ch, ch, 'en']),
+  ['title', 'TANK CITY', 'en']
+])
+fs.writeFileSync('Tools/Pixel/gallery.png', gallery.toBuffer('image/png'))
+
+const languageList = locales.map(code => JSON.stringify(code)).join(', ')
+fs.writeFileSync(GENERATED_LANGUAGES, [
+  '// <auto-generated>',
+  '// Generated by Tools/Pixel/build.cjs from Tools/Pixel/labels.txt. Do not edit manually.',
+  'public static partial class PixelLocalization',
+  '{',
+  '    public static readonly string[] Languages = { ' + languageList + ' };',
+  '}',
+  ''
+].join('\n'))
+
+console.log(rows.length * locales.length, 'labels, binary alpha')
