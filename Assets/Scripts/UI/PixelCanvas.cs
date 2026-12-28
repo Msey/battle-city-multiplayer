@@ -137,7 +137,7 @@ public sealed class PixelCanvas : MonoBehaviour
         if (string.IsNullOrEmpty(value)) return;
 
         int size = Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(width / (GlyphAdvance * value.Length), height / GlyphSize)));
-        x -= GlyphAdvance * size * (value.Length - 1) / 2;
+        x -= GlyphAdvance * size * (value.Length - 1) * 0.5f;
         foreach (char character in value.ToUpperInvariant())
         {
             if (character != ' ')

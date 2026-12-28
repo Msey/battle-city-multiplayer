@@ -92,9 +92,9 @@ public static partial class GameUtils
             case Direction.Down:
                 return Direction.Right;
             case Direction.Left:
-                return Direction.Up;
-            case Direction.Right:
                 return Direction.Down;
+            case Direction.Right:
+                return Direction.Up;
         }
         return direction;
     }
@@ -257,6 +257,9 @@ public static partial class GameUtils
 
     public static Rect ComputeOverlapRect(this Vector2[] bunch)
     {
+        if (bunch == null || bunch.Length == 0)
+            return new Rect();
+
         float xMax = float.NegativeInfinity;
         float yMax = float.NegativeInfinity;
         float xMin = float.PositiveInfinity;
@@ -266,12 +269,12 @@ public static partial class GameUtils
         {
             if (point.x < xMin)
                 xMin = point.x;
-            else if (point.x > xMax)
+            if (point.x > xMax)
                 xMax = point.x;
 
             if (point.y < yMin)
                 yMin = point.y;
-            else if (point.y > yMax)
+            if (point.y > yMax)
                 yMax = point.y;
         }
 

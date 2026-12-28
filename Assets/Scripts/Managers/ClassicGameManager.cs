@@ -172,23 +172,28 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
             return;
         }
 
-        foreach (PlayerTank playerTank in ClassicGameManager.s_Instance.ActivePlayerTanks)
+        // Engine sound is only relevant while the level is actually being played.
+        if (GameState != GameState.Started && GameState != GameState.PreFinished)
+            return;
+
+        foreach (PlayerTank playerTank in ActivePlayerTanks)
         {
-            if (!playerTank.TankMovement.Stopped)
+            if (playerTank != null && !playerTank.TankMovement.Stopped)
             {
                 AudioManager.s_Instance.PlayAmibientClip(AudioManager.AudioClipType.PlayerForceedEngine, true);
                 return;
             }
         }
 
-        if (!isAllEnemyTanksDestroyed && !(isEagleDestroyed || ActivePlayerTanks.Count == 0))
-        {
-            AudioManager.s_Instance.PlayAmibientClip(AudioManager.AudioClipType.PlayerStoppedEngine, true);
-        }
-        else if (GameState == GameState.PreFinished)
+        // No living players (dead/waiting to respawn), no enemies left, or the eagle is gone:
+        // stop the engine loop instead of leaving the last clip playing.
+        if (ActivePlayerTanks.Count == 0 || isAllEnemyTanksDestroyed || isEagleDestroyed)
         {
             AudioManager.s_Instance.PlayAmibientClip(AudioManager.AudioClipType.None, false);
+            return;
         }
+
+        AudioManager.s_Instance.PlayAmibientClip(AudioManager.AudioClipType.PlayerStoppedEngine, true);
     }
 
     // Tank destruction during shutdown must not trigger another spawn.
@@ -209,7 +214,7 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
 
         playerLives = LevelsManager.s_Instance.CurrentGameInfo.LivesCount;
         GameState = GameState.Loading;
-        AudioManager.s_Instance.PlayAmibientClip(AudioManager.AudioClipType.LevelStarted, false);
+        // LevelStarted is played once as a one-shot FX in LoadLevelCoroutine.
         StartCoroutine(LoadLevelCoroutine());
     }
 
@@ -299,11 +304,18 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
 
     public void RespawnPlayer(int playerIndex)
     {
-        if (GetTotalLives() > 0)
-        {
-            TakeLife();
-            SpawnPlayerTank(playerIndex);
-        }
+        // SpawnPlayerTank ignores the request while the tank is already spawning or alive,
+        // so the life must only be taken when the spawn can actually start.
+        if (!Utils.InRange(0, playerIndex, MAX_PLAYERS)
+            || playerTankCreating[playerIndex]
+            || playerTankLiving[playerIndex])
+            return;
+
+        if (GetTotalLives() <= 0)
+            return;
+
+        TakeLife();
+        SpawnPlayerTank(playerIndex);
     }
 
     void LoadLevelObjects()
@@ -350,25 +362,49 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
        // Assert.AreEqual(playerSpawnPoints.Count, MAX_PLAYERS);
     }
 
+    void TryCreateEnemyTank()
+    {
+        if (enemiesQueue.Count == 0 || enemySpawnPoints.Count == 0)
+            return;
+
+        if ((livedEnemyTanksCount + enemyTanksOnCreatingCount) < MaxEnemyLivesTanksCount)
+            StartCoroutine(GenerateEnemyTank());
+    }
+
     IEnumerator GenerateEnemyTank()
-     {
-        if (enemiesQueue.Count - enemyTanksOnCreatingCount != 0)
+    {
+        if (enemiesQueue.Count - enemyTanksOnCreatingCount > 0)
         {
+            if (enemySpawnPoints.Count == 0)
+            {
+                Debug.LogError("Enemy spawn points are missing.");
+                yield break;
+            }
+
             enemyTanksOnCreatingCount++;
             yield return new WaitForSeconds(createdEnemyTanksCount == 0 ? 0 : RespawnTime);
             int spawnPointIndex = createdEnemyTanksCount % enemySpawnPoints.Count;
             SpawnPoint spawnPoint = enemySpawnPoints[spawnPointIndex];
+            if (spawnPoint == null)
+            {
+                if (enemyTanksOnCreatingCount > 0)
+                    enemyTanksOnCreatingCount--;
+                yield break;
+            }
             spawnPoint.Spawn(SpawnEnemyTank);
         }
     }
 
     void SpawnEnemyTank(Transform spawnPoint)
     {
-        if (spawnPoint == null)
+        if (spawnPoint == null || enemiesQueue.Count == 0)
+        {
+            // Release the reservation so the pending enemy can be spawned again later.
+            if (enemyTanksOnCreatingCount > 0)
+                enemyTanksOnCreatingCount--;
+            TryCreateEnemyTank();
             return;
-
-        if (!Utils.Verify(enemiesQueue.Count != 0))
-            return;
+        }
 
         EnemyTank tank = Instantiate(ResourceManager.s_Instance.EnemyTankPrefab, spawnPoint.position, Quaternion.identity).GetComponent<EnemyTank>();
         tank.Direction = Direction.Down;
@@ -467,8 +503,7 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
         livedEnemyTanksCount++;
         enemyTanksOnCreatingCount--;
 
-        if ((livedEnemyTanksCount + enemyTanksOnCreatingCount) < MaxEnemyLivesTanksCount)
-            StartCoroutine(GenerateEnemyTank());
+        TryCreateEnemyTank();
     }
 
     void OnEnemyTankDestroyed(object sender, EventArgs e)
@@ -485,9 +520,9 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
             PreFinishGame();
             return;
         }
-        else if ((livedEnemyTanksCount + enemyTanksOnCreatingCount) < MaxEnemyLivesTanksCount)
+        else
         {
-            StartCoroutine(GenerateEnemyTank());
+            TryCreateEnemyTank();
         }
     }
 
@@ -579,14 +614,6 @@ public class ClassicGameManager : Singleton<ClassicGameManager>
     {
         yield return new WaitForSeconds(5.0f);
         FinishGame();
-    }
-
-    private IEnumerator GenerateEnemyTankTimer()
-    {
-        yield return new WaitForSeconds(RespawnTime);
-        int spawnPointIndex = createdEnemyTanksCount % enemySpawnPoints.Count;
-        SpawnPoint spawnPoint = enemySpawnPoints[spawnPointIndex];
-        spawnPoint.Spawn(SpawnEnemyTank);
     }
 }
 

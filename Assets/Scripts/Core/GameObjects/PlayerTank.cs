@@ -83,6 +83,11 @@ public class PlayerTank : MonoBehaviour, ITank
 
         Characteristics = new TankCharacteristicSet(GetComponent<PlayerTankAnimator>());
 
+        // Initialize ammo before Start: SpawnPlayerTank calls Characteristics.LoadFrom right after
+        // Instantiate, and the carried-over gun/star bonuses must be able to add ammo at that point.
+        ammoLeft = 1;
+        Characteristics.UpdateAmmo = (appendix) => ammoLeft += appendix;
+
         Group = GroupType.Players;
     }
 
@@ -91,10 +96,6 @@ public class PlayerTank : MonoBehaviour, ITank
         TankCreated?.Invoke(this, EventArgs.Empty);
 
         tankMovement.Velocity = Characteristics.Velocity;
-
-        ammoLeft = 1;
-
-        Characteristics.UpdateAmmo = (appendix) => ammoLeft += appendix;
     }
 
     void Update()
@@ -218,7 +219,7 @@ public class PlayerTank : MonoBehaviour, ITank
             if (target is EnemyTank)
             {
                 EnemyTank enemyTank = target as EnemyTank;
-                if (enemyTank.IsDestroyed)
+                if (enemyTank != null && enemyTank.IsDestroyed)
                     EnemyTankDestroyed?.Invoke(this, new EnemyTankDestroyedEventArgs(enemyTank));
             }
         }

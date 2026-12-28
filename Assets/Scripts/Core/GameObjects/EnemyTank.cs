@@ -112,7 +112,7 @@ public class EnemyTank : MonoBehaviour, ITank
 
     public void Shoot()
     {
-        if (!canShoot)
+        if (IsDestroyed || !canShoot)
             return;
 
         IBullet bulletComponent =
@@ -140,6 +140,9 @@ public class EnemyTank : MonoBehaviour, ITank
         AudioManager.s_Instance.PlayFxClip(AudioManager.AudioClipType.EnemyExplosion);
         Instantiate(ResourceManager.s_Instance.BigExplosionPrefab, transform.position, Quaternion.identity);
         IsDestroyed = true;
+        // The object is removed in LateUpdate; disable colliders so other bullets in this frame ignore it.
+        foreach (Collider2D collider in GetComponentsInChildren<Collider2D>(true))
+            collider.enabled = false;
     }
 
     void OnDestroy()
@@ -149,6 +152,9 @@ public class EnemyTank : MonoBehaviour, ITank
 
     public bool OnHit(IBullet bullet)
     {
+        if (IsDestroyed)
+            return false;
+
         if (IsBounusTank)
         {
             IsBounusTank = false;

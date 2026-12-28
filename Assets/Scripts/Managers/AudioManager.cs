@@ -74,14 +74,15 @@ public class AudioManager : PersistentSingleton<AudioManager>
                 audioSource.Stop();
                 audioSource.clip = null;
             }
+            audioSource.loop = false;
             return;
         }
 
-        if (!audioSource.loop && audioSource.isPlaying)
+        AudioClip newClip = GetClipByType(type);
+        if (newClip == null)
             return;
 
-        AudioClip newClip = GetClipByType(type);
-        if (newClip == audioSource.clip && audioSource.isPlaying)
+        if (newClip == audioSource.clip && audioSource.isPlaying && audioSource.loop == loop)
             return;
 
         audioSource.clip = newClip;
@@ -91,7 +92,13 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     public void PlayFxClip(AudioClipType type)
     {
+        if (type == AudioClipType.None)
+            return;
+
         AudioClip newClip = GetClipByType(type);
+        if (newClip == null)
+            return;
+
         effectsSource.PlayOneShot(newClip);
     }
 
@@ -138,6 +145,8 @@ public class AudioManager : PersistentSingleton<AudioManager>
     {
         switch (type)
         {
+            case AudioClipType.None:
+                return null;
             case AudioClipType.LevelStarted:
                 return levelStartedSound;
             case AudioClipType.PlayerForceedEngine:

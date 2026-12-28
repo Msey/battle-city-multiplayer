@@ -153,11 +153,29 @@ public class EnemyTanksAISystem
     PlayerTank ComputeTargetTank(int tankIndex)
     {
         var playerTanks = gameManager.ActivePlayerTanks;
-        if (playerTanks == null)
+        if (playerTanks == null || playerTanks.Count == 0)
             return null;
 
-        if (playerTanks.Count == 0)
+        int aliveCount = 0;
+        foreach (PlayerTank playerTank in playerTanks)
+            if (playerTank != null && !playerTank.IsDestroyed)
+                aliveCount++;
+
+        if (aliveCount == 0)
             return null;
-        return playerTanks.GetEnumerator().Current; //TODO what?
+
+        int wantedIndex = ((tankIndex % aliveCount) + aliveCount) % aliveCount;
+        int index = 0;
+        foreach (PlayerTank playerTank in playerTanks)
+        {
+            if (playerTank == null || playerTank.IsDestroyed)
+                continue;
+
+            if (index == wantedIndex)
+                return playerTank;
+            index++;
+        }
+
+        return null;
     }
 }

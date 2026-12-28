@@ -17,6 +17,7 @@ public class Bullet : MonoBehaviour, IBullet
     private CircleCollider2D circleCollider;
     private int obstaclesMask;
     private bool needCreateExplosion = true;
+    private bool isDead;
 
     public float Radius
     {
@@ -43,6 +44,10 @@ public class Bullet : MonoBehaviour, IBullet
 
     private void Update()
     {
+        // Destroy(gameObject) is deferred until the end of the frame; stop processing a bullet that already died.
+        if (isDead)
+            return;
+
         transform.position = (Vector2)transform.position + Velocity * GameUtils.DirectionVector(Direction) * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0.0f, 0.0f, GameUtils.DirectionAngle(Direction) - 90.0f);
 
@@ -58,10 +63,16 @@ public class Bullet : MonoBehaviour, IBullet
 
             IBulletTarget bulletTarget = obstacle.gameObject.GetComponent<IBulletTarget>();
 
-            if (bulletTarget?.Group != this.Group || bulletTarget is Bullet)
+            if (bulletTarget == null)
+                continue;
+
+            if (bulletTarget.Group != this.Group || bulletTarget is Bullet)
             {
                 if (!bulletTarget.OnHit(this))
                     continue;
+
+                if (isDead)
+                    return;
 
                 destroyCurrent = true;
 
@@ -89,6 +100,10 @@ public class Bullet : MonoBehaviour, IBullet
 
     public void Die(List<IBulletTarget> targets)
     {
+        if (isDead)
+            return;
+        isDead = true;
+
         if (needCreateExplosion)
             Instantiate(ResourceManager.s_Instance.SmallExplosionPrefab, transform.position, Quaternion.identity);
         Owner?.OnMyBulletHit(this, targets);
@@ -97,6 +112,9 @@ public class Bullet : MonoBehaviour, IBullet
 
     public bool OnHit(IBullet bullet)
     {
+        if (isDead)
+            return false;
+
         needCreateExplosion = false;
         Die(new List<IBulletTarget>());
         return true;

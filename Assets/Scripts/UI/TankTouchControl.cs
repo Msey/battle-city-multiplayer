@@ -14,6 +14,7 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
     Image[] arrows;
     ActionType? held;
     int pressedFrame = -1;
+    bool fireQueued;
     int? pointer;
     Vector2 offset;
     bool pad;
@@ -72,8 +73,14 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
 
     public static bool Read(ActionType action, bool edge)
     {
-        var control = action == ActionType.FireA ? fire : stick;
-        return control && control.held == action && (!edge || control.pressedFrame == Time.frameCount);
+        if (action == ActionType.FireA)
+        {
+            // Touch fire shoots once per tap: consume the queued press instead of repeating while held.
+            if (!fire || fire.held != action || !fire.fireQueued) return false;
+            fire.fireQueued = false;
+            return true;
+        }
+        return stick && stick.held == action && (!edge || stick.pressedFrame == Time.frameCount);
     }
 
     public void OnInitializePotentialDrag(PointerEventData e) => e.useDragThreshold = false;
@@ -114,11 +121,17 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
 
     void SetHeld(ActionType? value)
     {
-        if (value.HasValue && held != value) pressedFrame = Time.frameCount;
+        if (value.HasValue && held != value)
+        {
+            pressedFrame = Time.frameCount;
+            if (value == ActionType.FireA) fireQueued = true;
+        }
+        if (value != ActionType.FireA) fireQueued = false;
         held = value;
         if (arrows == null) return;
         for (int i = 0; i < arrows.Length; i++)
-            arrows[i].color = value == Directions[i] ? new Color32(21, 179, 164, 255) : new Color32(37, 76, 108, 235);
+            if (arrows[i])
+                arrows[i].color = value == Directions[i] ? new Color32(21, 179, 164, 255) : new Color32(37, 76, 108, 235);
     }
 
     public void OnPointerUp(PointerEventData e)
@@ -138,10 +151,22 @@ public sealed class TankTouchControl : MonoBehaviour, IPointerDownHandler, IPoin
         if (paused) Release();
     }
 
+    void OnDestroy()
+    {
+        if (ReferenceEquals(stick, this)) stick = null;
+        if (ReferenceEquals(fire, this)) fire = null;
+    }
+
     void Release()
     {
         pointer = null;
-        if (!image) return;
+        pressedFrame = -1;
+        fireQueued = false;
+        if (!image)
+        {
+            held = null;
+            return;
+        }
         SetHeld(null);
         if (knob) knob.rectTransform.anchoredPosition = Vector2.zero;
         else image.color = new Color(1, 1, 1, .8f);
