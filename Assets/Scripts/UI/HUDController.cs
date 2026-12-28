@@ -12,6 +12,11 @@ public class HUDController : MonoBehaviour
     public GameObject notStartedCanvas;
     public GameObject inGameCanvas;
     [SerializeField] private Sprite stickRing, stickKnob, shootButton;
+    private MobileControls mobile;
+#if UNITY_EDITOR
+    [SerializeField, Tooltip("Show touch controls in Play Mode for testing with a mouse.")]
+    private bool previewTouchControls = true;
+#endif
     public GameObject finishedCanvas;
 
     [SerializeField]
@@ -44,7 +49,12 @@ public class HUDController : MonoBehaviour
 
         Assert.IsNotNull(curtain);
 
-        TankTouchControl.Create(inGameCanvas.transform, stickRing, stickKnob, shootButton);
+        bool showTouchControls = Application.isMobilePlatform || UnityEngine.InputSystem.Touchscreen.current != null;
+#if UNITY_EDITOR
+        showTouchControls = previewTouchControls;
+#endif
+        if (showTouchControls)
+            mobile = MobileControls.Create(stickRing, stickKnob, shootButton, stageStartText.font);
         tanksIcons = new List<GameObject>();
         Assert.IsNotNull(tanksPrefab);
         Assert.IsNotNull(livesPanels);
@@ -60,11 +70,12 @@ public class HUDController : MonoBehaviour
 
     private void Update()
     {
-        HandleInput();
+        if (!mobile || !mobile.Editing) HandleInput();
     }
 
     private void OnDestroy()
     {
+        if (mobile) Destroy(mobile.gameObject);
         EnemyTank.TankCreated -= OnEnemyTankCreated;
         if (!ClassicGameManager.s_InstanceExists) return;
         ClassicGameManager.s_Instance.GameStateChanged -= OnGameStateChanged;
@@ -135,7 +146,9 @@ public class HUDController : MonoBehaviour
         notStartedCanvas.SetActive(gameState == GameState.NotStarted || gameState == GameState.Loading);
         inGameCanvas.SetActive(gameState == GameState.Started || gameState == GameState.PreFinished);
         finishedCanvas.SetActive(gameState == GameState.Finished);
-        pausePanel.SetActive(ClassicGameManager.s_Instance.IsPaused);
+        bool paused = ClassicGameManager.s_Instance.IsPaused;
+        pausePanel.SetActive(paused);
+        if (mobile) mobile.Show(gameState == GameState.Started, paused);
     }
     private void OnEnemyTankCreated(object sender, EventArgs e)
     {
