@@ -6557,11 +6557,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9711b8e639cffdd4ea80d3bb31827d2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 1575498248}
+  effectsSource: {fileID: 1575498249}
   levelStartedSound: {fileID: 8300000, guid: 0dacc78a2bbe9754d978d988d65e08b7, type: 3}
-  playerForceedEngineSound: {fileID: 8300000, guid: 2640bfe512d79cd489fcc489abc7a5f2,
+  playerForceedEngineSound: {fileID: 8300000, guid: 2b74cf2d759c44989f29e7b9a53625ae,
     type: 3}
-  playerStoppedEngineSound: {fileID: 8300000, guid: 71783f8f0c4cdb24ea8273f40d283211,
+  playerStoppedEngineSound: {fileID: 8300000, guid: 2f22b245d9454532974665d744f47547,
     type: 3}
   scoreUpSound: {fileID: 8300000, guid: 67ba611528f00e64a94adb53b3f60e6b, type: 3}
   tankHitSound: {fileID: 8300000, guid: da487f9b96dd5674a89ae461fc593eac, type: 3}
@@ -6569,9 +6570,9 @@ MonoBehaviour:
   targetSound: {fileID: 8300000, guid: c9137b7c24f57e944a72b9711f4dbe84, type: 3}
   iceSound: {fileID: 8300000, guid: ded9546d89c5cf441be2c13df1482a63, type: 3}
   shootSound: {fileID: 8300000, guid: d1257388c588be6429083c90b2514b33, type: 3}
-  enemyExplosionSound: {fileID: 8300000, guid: ac91771899dc9074c80ae13ad3c30435, type: 3}
+  enemyExplosionSound: {fileID: 8300000, guid: b47c136a4dbf4ceabc5f0d3e0a764c48, type: 3}
   liveTakenSound: {fileID: 8300000, guid: d5b9446e84d3b864a871a0211e5931c9, type: 3}
-  playerExplosionSound: {fileID: 8300000, guid: 6f987fdcbd320114a9faf4eed2e1eb08,
+  playerExplosionSound: {fileID: 8300000, guid: eb6c0682d6ae4c5aa5f9d34442f168dd,
     type: 3}
   bonusAppearanceSound: {fileID: 8300000, guid: add8cd11744b1b743a229a8a68c3617d,
     type: 3}

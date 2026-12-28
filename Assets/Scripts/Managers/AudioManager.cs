@@ -6,6 +6,8 @@ public class AudioManager : PersistentSingleton<AudioManager>
 {
     [SerializeField]
     private AudioSource audioSource;
+    [SerializeField]
+    private AudioSource effectsSource;
 
     #region amibientClips
     [SerializeField]
@@ -67,8 +69,11 @@ public class AudioManager : PersistentSingleton<AudioManager>
     {
         if (type == AudioClipType.None)
         {
-            audioSource.clip = null;
-            audioSource.Play();
+            if (audioSource.clip != null)
+            {
+                audioSource.Stop();
+                audioSource.clip = null;
+            }
             return;
         }
 
@@ -76,7 +81,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
             return;
 
         AudioClip newClip = GetClipByType(type);
-        if (newClip == audioSource.clip)
+        if (newClip == audioSource.clip && audioSource.isPlaying)
             return;
 
         audioSource.clip = newClip;
@@ -87,12 +92,13 @@ public class AudioManager : PersistentSingleton<AudioManager>
     public void PlayFxClip(AudioClipType type)
     {
         AudioClip newClip = GetClipByType(type);
-        audioSource.PlayOneShot(newClip);
+        effectsSource.PlayOneShot(newClip);
     }
 
     protected override void Awake()
     {
-        audioSource = GetComponent<AudioSource>();
+        Assert.IsNotNull(audioSource);
+        Assert.IsNotNull(effectsSource);
 
         Assert.IsNotNull(levelStartedSound);
         Assert.IsNotNull(playerForceedEngineSound);
